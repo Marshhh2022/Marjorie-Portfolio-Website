@@ -226,11 +226,18 @@ canvas.still { display: block; width: 100%; height: 100%; }
 .sc.on .flash img:nth-child(2) { animation: sw2 var(--dur, 1.6s) steps(1) both; }
 .sc.on .flash img:nth-child(3) { animation: sw3 var(--dur, 1.6s) steps(1) both; }
 .sc.on .flash img:nth-child(4) { animation: sw4 var(--dur, 1.6s) steps(1) both; }
-.collage { position: absolute; inset: 2.4cqw 2cqw calc(2.4cqw + 92px); display: flex; gap: 1cqw; justify-content: center; align-items: stretch; }
-.collage .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1cqw; }
-.collage .col img { flex: var(--g, 1) 1 0; min-height: 0; width: 100%; object-fit: contain; display: block; }
-.collage .hero-cell { flex: 0 0 auto; height: 100%; aspect-ratio: 9 / 16; border-radius: .8cqw; overflow: hidden; background: #000; box-shadow: 0 0 0 .4cqw rgba(243,237,228,.12); }
-.collage .hero-cell video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.wall { position: absolute; inset: 0; display: flex; gap: .7cqw; padding-inline: .7cqw; overflow: hidden; }
+.wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--ink-flat), transparent 10%, transparent 82%, var(--ink-flat)); }
+.wcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .7cqw; }
+.wrun { display: flex; flex-direction: column; gap: .7cqw; }
+.wrun img, .wrun video { display: block; width: 100%; height: auto; border-radius: .5cqw; background: #000; }
+.wrun .film { aspect-ratio: 9 / 16; object-fit: contain; }
+.wrun .tall { aspect-ratio: 272 / 590; object-fit: contain; }
+.sc.on .wcol.up { animation: wallUp var(--wd, 3s) linear both; }
+.sc.on .wcol.down { animation: wallDown var(--wd, 3s) linear both; }
+@keyframes wallUp { from { transform: translateY(-6%); } to { transform: translateY(-30%); } }
+@keyframes wallDown { from { transform: translateY(-30%); } to { transform: translateY(-6%); } }
+@media (max-width: 700px) { .wcol:nth-child(n+5) { display: none; } }
 .blast { position: relative; height: 1em; font-size: 20cqw; width: 100%; }
 .blast span { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
 .sc.on .blast span:nth-child(1) { animation: sw1 var(--dur, 1.4s) steps(1) both; }
@@ -540,17 +547,16 @@ canvas.still { display: block; width: 100%; height: 100%; }
       <section class="sc cream" data-t="1100" data-label="Intro" data-intro>
         <div class="big-word"><span class="cond zoom">Showreel</span><small class="fade" style="--d:.2s">2026</small></div>
       </section>
-      <section class="sc ink" data-t="2800" data-label="All work">
-        <div class="collage">
-          <div class="col"><img class="pop" style="--g:1;--d:0.0s" src="work/1.webp" alt=""><img class="pop" style="--g:2.17;--d:0.06s" src="work/uiux/screens/login-04.png" alt=""><img class="pop" style="--g:1.78;--d:0.12s" src="video/reels/fast-cars.jpg" alt=""></div>
-          <div class="col"><img class="pop" style="--g:1;--d:0.05s" src="work/12.webp" alt=""><img class="pop" style="--g:1.78;--d:0.11s" src="video/reels/elevator.jpg" alt=""><img class="pop" style="--g:1;--d:0.17s" src="work/4.webp" alt=""></div>
-          <div class="col"><img class="pop" style="--g:2.17;--d:0.1s" src="work/uiux/screens/circles-01.png" alt=""><img class="pop" style="--g:1;--d:0.16s" src="work/6.webp" alt=""><img class="pop" style="--g:1.78;--d:0.22s" src="video/reels/one-decision.jpg" alt=""></div>
-          <div class="hero-cell zoom"><video src="video/clips/collage-open.mp4" muted playsinline loop preload="auto"></video></div>
-          <div class="col"><img class="pop" style="--g:2.17;--d:0.15s" src="work/uiux/screens/collaboration-02.png" alt=""><img class="pop" style="--g:1;--d:0.21s" src="work/14.webp" alt=""><img class="pop" style="--g:1.78;--d:0.27s" src="video/reels/scl-portrait.jpg" alt=""></div>
-          <div class="col"><img class="pop" style="--g:1.78;--d:0.2s" src="video/reels/age-of-answers.jpg" alt=""><img class="pop" style="--g:1;--d:0.26s" src="work/3.webp" alt=""><img class="pop" style="--g:2.17;--d:0.32s" src="work/uiux/screens/ai-chat-03.png" alt=""></div>
-          <div class="col"><img class="pop" style="--g:1;--d:0.25s" src="work/20.webp" alt=""><img class="pop" style="--g:1.78;--d:0.31s" src="video/reels/future-you.jpg" alt=""><img class="pop" style="--g:1;--d:0.37s" src="work/22.webp" alt=""></div>
+      <section class="sc ink" data-t="3000" data-label="All work">
+        <div class="wall">
+          <div class="wcol up" style="--wd:3.1s"><div class="wrun"><img src="work/1.webp" alt=""><img class="tall" src="work/uiux/screens/login-04.png" alt=""><img src="work/12.webp" alt=""><img class="film" src="video/reels/right-for-wrong-reason.jpg" alt=""><img src="work/4.webp" alt=""></div><div class="wrun" aria-hidden="true"><img src="work/1.webp" alt=""><img class="tall" src="work/uiux/screens/login-04.png" alt=""><img src="work/12.webp" alt=""><img class="film" src="video/reels/right-for-wrong-reason.jpg" alt=""><img src="work/4.webp" alt=""></div></div>
+          <div class="wcol down" style="--wd:3.6s"><div class="wrun"><img class="film" src="video/reels/elevator.jpg" alt=""><img src="work/6.webp" alt=""><video class="film" src="video/clips/right-for-wrong-reason.mp4" muted playsinline loop preload="auto"></video><img src="work/2.webp" alt=""><img class="tall" src="work/uiux/screens/ai-chat-03.png" alt=""></div><div class="wrun" aria-hidden="true"><img class="film" src="video/reels/elevator.jpg" alt=""><img src="work/6.webp" alt=""><video class="film" src="video/clips/right-for-wrong-reason.mp4" muted playsinline loop preload="auto"></video><img src="work/2.webp" alt=""><img class="tall" src="work/uiux/screens/ai-chat-03.png" alt=""></div></div>
+          <div class="wcol up" style="--wd:2.9s"><div class="wrun"><img src="work/11.webp" alt=""><img src="work/19.webp" alt=""><img class="tall" src="work/uiux/screens/circles-02.png" alt=""><img src="work/3.webp" alt=""><img class="film" src="video/reels/scl-groupchat.jpg" alt=""></div><div class="wrun" aria-hidden="true"><img src="work/11.webp" alt=""><img src="work/19.webp" alt=""><img class="tall" src="work/uiux/screens/circles-02.png" alt=""><img src="work/3.webp" alt=""><img class="film" src="video/reels/scl-groupchat.jpg" alt=""></div></div>
+          <div class="wcol down" style="--wd:3.4s"><div class="wrun"><img class="tall" src="work/uiux/screens/collaboration-12.png" alt=""><img class="film" src="video/reels/one-decision.jpg" alt=""><img src="work/15.webp" alt=""><video class="film" src="video/clips/bigger-doesnt-mean-wiser.mp4" muted playsinline loop preload="auto"></video><img src="work/5.webp" alt=""></div><div class="wrun" aria-hidden="true"><img class="tall" src="work/uiux/screens/collaboration-12.png" alt=""><img class="film" src="video/reels/one-decision.jpg" alt=""><img src="work/15.webp" alt=""><video class="film" src="video/clips/bigger-doesnt-mean-wiser.mp4" muted playsinline loop preload="auto"></video><img src="work/5.webp" alt=""></div></div>
+          <div class="wcol up" style="--wd:3.0s"><div class="wrun"><img src="work/13.webp" alt=""><img class="tall" src="work/uiux/screens/collaboration-02.png" alt=""><img src="work/17.webp" alt=""><img src="work/14.webp" alt=""><img class="film" src="video/reels/what-proves-it.jpg" alt=""></div><div class="wrun" aria-hidden="true"><img src="work/13.webp" alt=""><img class="tall" src="work/uiux/screens/collaboration-02.png" alt=""><img src="work/17.webp" alt=""><img src="work/14.webp" alt=""><img class="film" src="video/reels/what-proves-it.jpg" alt=""></div></div>
+          <div class="wcol down" style="--wd:3.8s"><div class="wrun"><img class="film" src="video/reels/future-you.jpg" alt=""><img src="work/20.webp" alt=""><img src="work/22.webp" alt=""><video class="film" src="video/clips/scl-groupchat.mp4" muted playsinline loop preload="auto"></video><img class="tall" src="work/uiux/screens/login-09.png" alt=""></div><div class="wrun" aria-hidden="true"><img class="film" src="video/reels/future-you.jpg" alt=""><img src="work/20.webp" alt=""><img src="work/22.webp" alt=""><video class="film" src="video/clips/scl-groupchat.mp4" muted playsinline loop preload="auto"></video><img class="tall" src="work/uiux/screens/login-09.png" alt=""></div></div>
+          <div class="wcol up" style="--wd:3.3s"><div class="wrun"><img src="work/10.png" alt=""><img class="film" src="video/reels/age-of-answers.jpg" alt=""><img class="tall" src="work/uiux/screens/circles-01.png" alt=""><img src="work/18.webp" alt=""><img src="work/8.webp" alt=""></div><div class="wrun" aria-hidden="true"><img src="work/10.png" alt=""><img class="film" src="video/reels/age-of-answers.jpg" alt=""><img class="tall" src="work/uiux/screens/circles-01.png" alt=""><img src="work/18.webp" alt=""><img src="work/8.webp" alt=""></div></div>
         </div>
-        <span class="cardtag">22 posters · 43 app screens · 15 films</span>
       </section>
       <section class="sc amber" data-t="1400" data-label="Film · Right for the Wrong Reason">
         <span class="bgword cond">Story</span>
