@@ -172,11 +172,18 @@ canvas.still { display: block; width: 100%; height: 100%; }
 .endmark { font-family: var(--display); font-variation-settings: "opsz" 96; font-size: 13cqw; line-height: 1; letter-spacing: -.04em; }
 .endsub { margin-top: 2cqw; font-family: var(--mono); font-size: max(7px, 1.15cqw); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); text-align: center; }
 /* controls */
-.reel-ui { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(transparent, rgba(0,0,0,.35)); }
+.reel-ui { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 26px 14px 12px; background: linear-gradient(transparent, rgba(0,0,0,.62)); }
 .reel-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(243,237,228,.45); background: rgba(12,11,10,.35); color: var(--bone); cursor: pointer; display: grid; place-items: center; font-size: 12px; backdrop-filter: blur(6px); }
 .reel-btn:hover { background: var(--bone); color: var(--night); }
-.reel-bar { flex: 1; height: 2px; background: rgba(243,237,228,.25); border-radius: 2px; overflow: hidden; }
-.reel-bar i { display: block; height: 100%; width: 0; background: var(--bone); }
+.reel-bar { position: relative; flex: 1; height: 22px; cursor: pointer; touch-action: none; }
+.reel-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(243,237,228,.28); border-radius: 3px; transition: height .15s, margin .15s; }
+.reel-bar:hover::before, .reel-bar.dragging::before { height: 6px; margin-top: -3px; }
+.reel-bar i { position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: 0; background: var(--bone); border-radius: 3px; pointer-events: none; transition: height .15s, margin .15s; }
+.reel-bar:hover i, .reel-bar.dragging i { height: 6px; margin-top: -3px; }
+.reel-bar i::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--bone); transform: scale(0); transition: transform .15s; }
+.reel-bar:hover i::after, .reel-bar.dragging i::after, .reel-bar:focus-visible i::after { transform: scale(1); }
+.reel-tick { position: absolute; top: 50%; width: 2px; height: 10px; margin-top: -5px; background: rgba(243,237,228,.6); border-radius: 1px; pointer-events: none; }
+.reel-tip { position: absolute; bottom: 24px; transform: translateX(-50%); white-space: nowrap; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; padding: 5px 10px; border-radius: 99px; background: rgba(12,11,10,.85); color: var(--bone); pointer-events: none; }
 .reel-ui .label { color: var(--bone); white-space: nowrap; }
 .hero-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; }
 .hero-cap h1 { margin: 0; font-family: var(--display); font-variation-settings: "opsz" 96; font-weight: 400; font-size: var(--step-3); line-height: .95; letter-spacing: -.03em; }
@@ -524,17 +531,16 @@ canvas.still { display: block; width: 100%; height: 100%; }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="reel" id="reel" role="region" aria-label="Showreel of Marjorie Soposop's work">
-      <section class="sc cream" data-t="1500" data-intro>
+      <section class="sc cream" data-t="1500" data-label="Intro" data-intro>
         <div class="intro-name"><span class="w" style="--d:.05s">Marjorie</span><br><span class="w" style="--d:.25s">Soposop</span></div>
       </section>
-      <section class="sc cream" data-t="1700" data-intro>
+      <section class="sc cream" data-t="1700" data-label="Intro" data-intro>
         <div class="im-line cond"><span class="w" style="--d:.05s">I'm</span><span class="pill" style="--d:.25s"><img src="work/marjorie.webp" alt="Marjorie Soposop"></span><span class="w" style="--d:.45s">Marjorie.</span></div>
       </section>
-      <section class="sc cream" data-t="1100" data-intro>
+      <section class="sc cream" data-t="1100" data-label="Intro" data-intro>
         <div class="big-word"><span class="cond zoom">Showreel</span><small class="fade" style="--d:.2s">2026</small></div>
       </section>
-
-      <section class="sc ink" data-t="2800">
+      <section class="sc ink" data-t="2800" data-label="All work">
         <div class="collage">
           <div class="col"><img class="pop" style="--g:1;--d:0.0s" src="work/1.webp" alt=""><img class="pop" style="--g:2.17;--d:0.06s" src="work/uiux/screens/login-04.png" alt=""><img class="pop" style="--g:1.78;--d:0.12s" src="video/reels/fast-cars.jpg" alt=""></div>
           <div class="col"><img class="pop" style="--g:1;--d:0.05s" src="work/12.webp" alt=""><img class="pop" style="--g:1.78;--d:0.11s" src="video/reels/elevator.jpg" alt=""><img class="pop" style="--g:1;--d:0.17s" src="work/4.webp" alt=""></div>
@@ -546,22 +552,17 @@ canvas.still { display: block; width: 100%; height: 100%; }
         </div>
         <span class="cardtag">22 posters · 43 app screens · 15 films</span>
       </section>
-      <section class="sc amber" data-t="1700">
-        <span class="bgword cond">FORHU</span>
-        <div class="card zoom"><video src="video/clips/bigger-doesnt-mean-wiser.mp4" muted playsinline loop preload="auto"></video></div>
-        <span class="cardtag">FORHU · Short film</span>
+      <section class="sc amber" data-t="1400" data-label="Film · Right for the Wrong Reason">
+        <span class="bgword cond">Story</span>
+        <div class="card zoom" style="--r:3deg"><video src="video/clips/right-for-wrong-reason.mp4" muted playsinline loop preload="auto"></video></div>
+        <span class="cardtag">Right for the Wrong Reason · Short film</span>
       </section>
-      <section class="sc ink" data-t="1400">
-        <span class="bgword cond">Edit</span>
-        <div class="card zoom" style="--r:-3deg"><video src="video/clips/fast-cars.mp4" muted playsinline loop preload="auto"></video></div>
-        <span class="cardtag">Fast Cars · Short film</span>
-      </section>
-      <section class="sc cream" data-t="1600">
+      <section class="sc cream" data-t="1600" data-label="Posters · Glorious Youth">
         <span class="bgword cond">Posters</span>
         <div class="flash zoom" style="--dur:1.6s"><img src="work/12.webp" alt=""><img src="work/1.webp" alt=""><img src="work/4.webp" alt=""><img src="work/6.webp" alt=""></div>
         <span class="cardtag">Glorious Youth · Posters</span>
       </section>
-      <section class="sc plum" data-t="1500">
+      <section class="sc plum" data-t="1500" data-label="App · Chumme">
         <div class="phones">
           <div class="ph zoom" style="--d:0s;--r:-5deg"><img src="work/uiux/screens/login-09.png" alt=""></div>
           <div class="ph mid zoom" style="--d:.1s"><img src="work/uiux/screens/ai-chat-06.png" alt=""></div>
@@ -569,42 +570,48 @@ canvas.still { display: block; width: 100%; height: 100%; }
         </div>
         <span class="cardtag">Chumme · App UI/UX</span>
       </section>
-      <section class="sc amber" data-t="1400">
-        <span class="bgword cond">Story</span>
-        <div class="card zoom" style="--r:3deg"><video src="video/clips/right-for-wrong-reason.mp4" muted playsinline loop preload="auto"></video></div>
-        <span class="cardtag">Right for the Wrong Reason · Short film</span>
+      <section class="sc amber" data-t="1700" data-label="Film · Bigger Doesn't Mean Wiser">
+        <span class="bgword cond">FORHU</span>
+        <div class="card zoom"><video src="video/clips/bigger-doesnt-mean-wiser.mp4" muted playsinline loop preload="auto"></video></div>
+        <span class="cardtag">FORHU · Short film</span>
       </section>
-      <section class="sc ink" data-t="1700">
+      <section class="sc ink" data-t="1700" data-label="Website · FORHU">
         <div class="browse zoom" style="right:auto;top:auto;position:relative;width:66cqw"><div class="bar"><i></i><i></i><i></i></div><img class="pan" src="work/web/forhu-desktop.jpg" alt=""></div>
         <span class="cardtag">FORHU · Website</span>
       </section>
-      <section class="sc cream" data-t="1700">
-        <div class="card wide zoom"><video src="video/clips/walkthrough.mp4" muted playsinline loop preload="auto"></video></div>
-        <span class="cardtag">kNOWtify · System walkthrough</span>
-      </section>
-      <section class="sc plum" data-t="1400">
-        <span class="bgword cond">Motion</span>
-        <div class="card zoom" style="--r:-3deg"><video src="video/clips/scl-groupchat.mp4" muted playsinline loop preload="auto"></video></div>
-        <span class="cardtag">SCL Group Chat · Short film</span>
-      </section>
-      <section class="sc amber" data-t="1300">
+      <section class="sc amber" data-t="1300" data-label="Posters · Events">
         <span class="bgword cond">Posters</span>
         <div class="flash zoom" style="--dur:1.3s"><img src="work/2.webp" alt=""><img src="work/19.webp" alt=""><img src="work/11.webp" alt=""><img src="work/17.webp" alt=""></div>
         <span class="cardtag">Event posters</span>
       </section>
-      <section class="sc ink" data-t="1400">
+      <section class="sc plum" data-t="1400" data-label="Film · SCL Group Chat">
+        <span class="bgword cond">Motion</span>
+        <div class="card zoom" style="--r:-3deg"><video src="video/clips/scl-groupchat.mp4" muted playsinline loop preload="auto"></video></div>
+        <span class="cardtag">SCL Group Chat · Short film</span>
+      </section>
+      <section class="sc ink" data-t="1400" data-label="Film · Domino">
         <div class="card zoom"><video src="video/clips/domino.mp4" muted playsinline loop preload="auto"></video></div>
         <span class="cardtag">Domino · Short film</span>
       </section>
-      <section class="sc amber" data-t="1400">
+      <section class="sc cream" data-t="1700" data-label="Walkthrough · kNOWtify">
+        <div class="card wide zoom"><video src="video/clips/walkthrough.mp4" muted playsinline loop preload="auto"></video></div>
+        <span class="cardtag">kNOWtify · System walkthrough</span>
+      </section>
+      <section class="sc ink" data-t="1400" data-label="Film · Fast Cars">
+        <span class="bgword cond">Edit</span>
+        <div class="card zoom" style="--r:-3deg"><video src="video/clips/fast-cars.mp4" muted playsinline loop preload="auto"></video></div>
+        <span class="cardtag">Fast Cars · Short film</span>
+      </section>
+      <section class="sc amber" data-t="1400" data-label="Posters · Apps · Websites · Films">
         <div class="blast cond" style="--dur:1.4s"><span>Posters</span><span>Apps</span><span>Websites</span><span>Films</span></div>
       </section>
-      <section class="sc ink on" data-t="2000" data-end>
+      <section class="sc ink on" data-t="2000" data-label="Let's work together" data-end>
         <div class="endwrap"><span class="endmark pop" style="--d:.05s">M.S.</span><span class="endsub fade" style="--d:.35s">Marjorie Soposop · Graphic Designer · UI/UX · Video</span><span class="end-cta fade" style="--d:.6s">Let's work together →</span></div>
       </section>
+
       <div class="reel-ui">
         <button type="button" class="reel-btn" id="reel-toggle" aria-label="Pause showreel">❚❚</button>
-        <div class="reel-bar" aria-hidden="true"><i id="reel-progress"></i></div>
+        <div class="reel-bar" id="reel-bar" role="slider" tabindex="0" aria-label="Seek showreel" aria-valuemin="0"><i id="reel-progress"></i><span class="reel-tip" id="reel-tip" hidden></span></div>
         <span class="label">Showreel 2026</span>
       </div>
     </div>
@@ -964,40 +971,97 @@ canvas.still { display: block; width: 100%; height: 100%; }
   lb.addEventListener('keydown', (e) => { if (cur < 0) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 })();
 
-// Showreel: intro plays once, then the fast cuts loop; videos play only in the scene on screen
+// Showreel: intro plays once, then the cuts loop; the bar can be clicked or dragged to jump anywhere
 (function () {
   const reel = document.getElementById('reel');
   const scenes = [...reel.querySelectorAll('.sc')];
-  const bar = document.getElementById('reel-progress'), btn = document.getElementById('reel-toggle');
+  const bar = document.getElementById('reel-bar'), fill = document.getElementById('reel-progress');
+  const tip = document.getElementById('reel-tip'), btn = document.getElementById('reel-toggle');
   const loopStart = scenes.findIndex((s) => !s.hasAttribute('data-intro'));
-  const total = scenes.reduce((s, el) => s + +el.dataset.t, 0);
+  const dur = scenes.map((s) => +s.dataset.t);
+  const starts = dur.map((_, i) => dur.slice(0, i).reduce((a, b) => a + b, 0));
+  const total = starts[starts.length - 1] + dur[dur.length - 1];
   const vids = (s) => [...s.querySelectorAll('video')];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return; }
-  let idx = -1, left = 0, last = 0, paused = false, userPaused = false, visible = true, done = 0;
-  const go = (i) => {
-    if (idx >= 0) vids(scenes[idx]).forEach((v) => v.pause());
+  bar.setAttribute('aria-valuemax', Math.round(total / 1000));
+
+  // chapter marks: one tick where each labelled run of scenes begins (the intro counts as one)
+  scenes.forEach((s, i) => {
+    if (i > 0 && s.dataset.label === scenes[i - 1].dataset.label) return;
+    const m = document.createElement('span');
+    m.className = 'reel-tick'; m.style.left = (starts[i] / total * 100) + '%';
+    bar.appendChild(m);
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.querySelector('.reel-ui').hidden = true; return; }
+  let idx = -1, pos = 0, last = 0, paused = false, userPaused = false, visible = true, dragging = false;
+
+  // show scene i, fast-forwarded by `into` ms (CSS animations and videos both jump)
+  const show = (i, into) => {
+    if (idx >= 0 && idx !== i) vids(scenes[idx]).forEach((v) => v.pause());
     scenes.forEach((s) => s.classList.remove('on'));
-    idx = i >= scenes.length ? loopStart : i;
-    void scenes[idx].offsetWidth;   // restart the scene's CSS animations
-    scenes[idx].classList.add('on');
-    vids(scenes[idx]).forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
-    left = +scenes[idx].dataset.t;
-    done = scenes.slice(0, idx).reduce((s, el) => s + +el.dataset.t, 0);
+    idx = i;
+    void scenes[i].offsetWidth;
+    scenes[i].classList.add('on');
+    scenes[i].getAnimations({ subtree: true }).forEach((a) => { a.currentTime = into; });
+    vids(scenes[i]).forEach((v) => {
+      const t = into / 1000; v.currentTime = v.duration ? t % v.duration : t;
+      if (!paused) v.play().catch(() => {});
+    });
+  };
+  const sceneAt = (t) => { let i = starts.length - 1; while (i > 0 && starts[i] > t) i--; return i; };
+  const seek = (t) => {
+    pos = Math.max(0, Math.min(total - 1, t));
+    const i = sceneAt(pos);
+    show(i, pos - starts[i]);
+    paint();
+  };
+  const paint = () => {
+    fill.style.width = (pos / total * 100) + '%';
+    bar.setAttribute('aria-valuenow', Math.round(pos / 1000));
+    bar.setAttribute('aria-valuetext', scenes[idx].dataset.label);
   };
   const setPaused = () => {
-    paused = userPaused || !visible || document.hidden;
+    paused = userPaused || !visible || document.hidden || dragging;
     reel.classList.toggle('paused', paused);
     if (idx >= 0) vids(scenes[idx]).forEach((v) => (paused ? v.pause() : v.play().catch(() => {})));
   };
   const tick = (now) => {
     const dt = last ? now - last : 0; last = now;
     if (!paused) {
-      left -= dt;
-      if (left <= 0) go(idx + 1);
-      bar.style.width = ((done + (+scenes[idx].dataset.t - left)) / total * 100) + '%';
+      pos += dt;
+      if (pos >= total) { seek(starts[loopStart]); }
+      else {
+        const i = sceneAt(pos);
+        if (i !== idx) show(i, pos - starts[i]);
+        paint();
+      }
     }
     requestAnimationFrame(tick);
   };
+
+  // scrubbing: click or drag anywhere on the bar; the label of the scene under the pointer shows above it
+  const timeAt = (e) => { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total; };
+  const showTip = (e) => {
+    const r = bar.getBoundingClientRect(), t = timeAt(e);
+    tip.textContent = scenes[sceneAt(t)].dataset.label;
+    tip.style.left = Math.max(60, Math.min(r.width - 60, e.clientX - r.left)) + 'px';
+    tip.hidden = false;
+  };
+  bar.addEventListener('pointerdown', (e) => {
+    dragging = true; bar.setPointerCapture(e.pointerId); bar.classList.add('dragging');
+    setPaused(); seek(timeAt(e)); showTip(e);
+  });
+  bar.addEventListener('pointermove', (e) => { showTip(e); if (dragging) seek(timeAt(e)); });
+  const endDrag = () => { if (!dragging) return; dragging = false; bar.classList.remove('dragging'); setPaused(); };
+  bar.addEventListener('pointerup', endDrag);
+  bar.addEventListener('pointercancel', endDrag);
+  bar.addEventListener('pointerleave', () => { if (!dragging) tip.hidden = true; });
+  bar.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1500, ArrowRight: 1500, Home: -total, End: total }[e.key];
+    if (step === undefined) return;
+    e.preventDefault(); seek(pos + step);
+  });
+
   btn.addEventListener('click', () => {
     userPaused = !userPaused; setPaused();
     btn.textContent = userPaused ? '▶' : '❚❚';
@@ -1005,7 +1069,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
   });
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; setPaused(); }, { threshold: .2 }).observe(reel);
   document.addEventListener('visibilitychange', setPaused);
-  go(0);
+  seek(0);
   requestAnimationFrame(tick);
 })();
 
