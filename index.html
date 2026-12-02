@@ -252,6 +252,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
 @media (min-width: 900px) { .hero-cap { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
 .end-cta { margin-top: 1.6cqw; font-family: var(--body); font-size: max(11px, 1.6cqw); color: var(--bone); }
 
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* ---------- Full-bleed still ---------- */
 .still-band { position: relative; height: clamp(520px, 78vh, 820px); overflow: hidden; }
 .still-band canvas { position: absolute; inset: 0; }
@@ -621,10 +622,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
         <span class="label">Showreel 2026</span>
       </div>
     </div>
-    <div class="hero-cap">
-      <h1>Marjorie <em>Soposop</em></h1>
-      <p class="label">Graphic Designer · UI/UX · Video<br>Open for remote projects</p>
-    </div>
+    <h1 class="sr-only">Marjorie Soposop — Graphic Designer, UI/UX and Video</h1>
   </div>
 </header>
 
