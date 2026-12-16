@@ -255,7 +255,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
 /* full-screen reel, edge to edge like a film */
 .hero .wrap { max-width: none; padding: 0; gap: 0; }
 .reel { aspect-ratio: auto; width: 100%; height: min(calc(100svh - 64px), 130vw); max-height: none; border-radius: 0; }
-.reel .cardtag { bottom: calc(2.4cqw + 52px); left: max(16px, 2.2cqw); }
+.reel .cardtag { bottom: max(16px, 2.4cqw); left: max(16px, 2.2cqw); }
 .hero-cap { max-width: 1440px; width: 100%; margin-inline: auto; padding: clamp(20px, 3vw, 36px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
 @media (min-width: 900px) { .hero-cap { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
 .end-cta { margin-top: 1.6cqw; font-family: var(--body); font-size: max(11px, 1.6cqw); color: var(--bone); }
@@ -655,11 +655,6 @@ canvas.still { display: block; width: 100%; height: 100%; }
         <div class="endwrap"><span class="endmark pop" style="--d:.05s">M.S.</span><span class="endsub fade" style="--d:.35s">Marjorie Soposop · Graphic Designer · UI/UX · Video</span><span class="end-cta fade" style="--d:.6s">Let's work together →</span></div>
       </section>
 
-      <div class="reel-ui">
-        <button type="button" class="reel-btn" id="reel-toggle" aria-label="Pause showreel">❚❚</button>
-        <div class="reel-bar" id="reel-bar" role="slider" tabindex="0" aria-label="Seek showreel" aria-valuemin="0"><i id="reel-progress"></i><span class="reel-tip" id="reel-tip" hidden></span></div>
-        <span class="label">Showreel 2026</span>
-      </div>
     </div>
     <h1 class="sr-only">Marjorie Soposop — Graphic Designer, UI/UX and Video</h1>
   </div>
@@ -1032,105 +1027,44 @@ canvas.still { display: block; width: 100%; height: 100%; }
   lb.addEventListener('keydown', (e) => { if (cur < 0) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 })();
 
-// Showreel: intro plays once, then the cuts loop; the bar can be clicked or dragged to jump anywhere
+// Showreel: intro plays once, then the cuts loop; it pauses while off-screen or in a hidden tab
 (function () {
   const reel = document.getElementById('reel');
   const scenes = [...reel.querySelectorAll('.sc')];
-  const bar = document.getElementById('reel-bar'), fill = document.getElementById('reel-progress');
-  const tip = document.getElementById('reel-tip'), btn = document.getElementById('reel-toggle');
   const loopStart = scenes.findIndex((s) => !s.hasAttribute('data-intro'));
   const dur = scenes.map((s) => +s.dataset.t);
   const starts = dur.map((_, i) => dur.slice(0, i).reduce((a, b) => a + b, 0));
   const total = starts[starts.length - 1] + dur[dur.length - 1];
   const vids = (s) => [...s.querySelectorAll('video')];
-  bar.setAttribute('aria-valuemax', Math.round(total / 1000));
-
-  // chapter marks: one tick where each labelled run of scenes begins (the intro counts as one)
-  scenes.forEach((s, i) => {
-    if (i > 0 && s.dataset.label === scenes[i - 1].dataset.label) return;
-    const m = document.createElement('span');
-    m.className = 'reel-tick'; m.style.left = (starts[i] / total * 100) + '%';
-    bar.appendChild(m);
-  });
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.querySelector('.reel-ui').hidden = true; return; }
-  let idx = -1, pos = 0, last = 0, paused = false, userPaused = false, visible = true, dragging = false;
-
-  // show scene i, fast-forwarded by `into` ms (CSS animations and videos both jump)
-  const show = (i, into) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let idx = -1, pos = 0, last = 0, paused = false, visible = true;
+  const show = (i) => {
     if (idx >= 0 && idx !== i) vids(scenes[idx]).forEach((v) => v.pause());
     scenes.forEach((s) => s.classList.remove('on'));
     idx = i;
-    void scenes[i].offsetWidth;
+    void scenes[i].offsetWidth;   // restart the scene's CSS animations
     scenes[i].classList.add('on');
-    scenes[i].getAnimations({ subtree: true }).forEach((a) => { a.currentTime = into; });
-    vids(scenes[i]).forEach((v) => {
-      const t = into / 1000; v.currentTime = v.duration ? t % v.duration : t;
-      if (!paused) v.play().catch(() => {});
-    });
+    vids(scenes[i]).forEach((v) => { v.currentTime = 0; if (!paused) v.play().catch(() => {}); });
   };
   const sceneAt = (t) => { let i = starts.length - 1; while (i > 0 && starts[i] > t) i--; return i; };
-  const seek = (t) => {
-    pos = Math.max(0, Math.min(total - 1, t));
-    const i = sceneAt(pos);
-    show(i, pos - starts[i]);
-    paint();
-  };
-  const paint = () => {
-    fill.style.width = (pos / total * 100) + '%';
-    bar.setAttribute('aria-valuenow', Math.round(pos / 1000));
-    bar.setAttribute('aria-valuetext', scenes[idx].dataset.label);
-  };
   const setPaused = () => {
-    paused = userPaused || !visible || document.hidden || dragging;
+    paused = !visible || document.hidden;
     reel.classList.toggle('paused', paused);
     if (idx >= 0) vids(scenes[idx]).forEach((v) => (paused ? v.pause() : v.play().catch(() => {})));
   };
   const tick = (now) => {
-    const dt = last ? now - last : 0; last = now;
+    const dt = last ? Math.min(now - last, 100) : 0; last = now;
     if (!paused) {
       pos += dt;
-      if (pos >= total) { seek(starts[loopStart]); }
-      else {
-        const i = sceneAt(pos);
-        if (i !== idx) show(i, pos - starts[i]);
-        paint();
-      }
+      if (pos >= total) pos = starts[loopStart];
+      const i = sceneAt(pos);
+      if (i !== idx) show(i);
     }
     requestAnimationFrame(tick);
   };
-
-  // scrubbing: click or drag anywhere on the bar; the label of the scene under the pointer shows above it
-  const timeAt = (e) => { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total; };
-  const showTip = (e) => {
-    const r = bar.getBoundingClientRect(), t = timeAt(e);
-    tip.textContent = scenes[sceneAt(t)].dataset.label;
-    tip.style.left = Math.max(60, Math.min(r.width - 60, e.clientX - r.left)) + 'px';
-    tip.hidden = false;
-  };
-  bar.addEventListener('pointerdown', (e) => {
-    dragging = true; bar.setPointerCapture(e.pointerId); bar.classList.add('dragging');
-    setPaused(); seek(timeAt(e)); showTip(e);
-  });
-  bar.addEventListener('pointermove', (e) => { showTip(e); if (dragging) seek(timeAt(e)); });
-  const endDrag = () => { if (!dragging) return; dragging = false; bar.classList.remove('dragging'); setPaused(); };
-  bar.addEventListener('pointerup', endDrag);
-  bar.addEventListener('pointercancel', endDrag);
-  bar.addEventListener('pointerleave', () => { if (!dragging) tip.hidden = true; });
-  bar.addEventListener('keydown', (e) => {
-    const step = { ArrowLeft: -1500, ArrowRight: 1500, Home: -total, End: total }[e.key];
-    if (step === undefined) return;
-    e.preventDefault(); seek(pos + step);
-  });
-
-  btn.addEventListener('click', () => {
-    userPaused = !userPaused; setPaused();
-    btn.textContent = userPaused ? '▶' : '❚❚';
-    btn.setAttribute('aria-label', userPaused ? 'Play showreel' : 'Pause showreel');
-  });
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; setPaused(); }, { threshold: .2 }).observe(reel);
   document.addEventListener('visibilitychange', setPaused);
-  seek(0);
+  show(0);
   requestAnimationFrame(tick);
 })();
 
