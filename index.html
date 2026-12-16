@@ -203,6 +203,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
 .pill { display: inline-block; height: .78em; width: 0; border-radius: .14em; overflow: hidden; background: #000; }
 .sc.on .pill { animation: pillOpen .55s cubic-bezier(.2,.75,.1,1) var(--d, 0s) both; }
 @keyframes pillOpen { from { width: 0; } to { width: 1.5em; } }
+@media (prefers-reduced-motion: reduce) { .pill { width: 1.5em !important; } }
 .pill img { width: 1.5em; height: 100%; object-fit: cover; object-position: 54% 44%; display: block; transform-origin: 54% 44%; transform: scale(2.4); }
 .sc.on .pill img { animation: pillZoom 1.7s ease-out both; }
 @keyframes pillZoom { from { transform: scale(2.9); } to { transform: scale(2.4); } }
@@ -571,7 +572,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
       <section class="sc cream" data-t="1500" data-label="Intro" data-intro>
         <div class="intro-name"><span class="w" style="--d:.05s">Marjorie</span><br><span class="w" style="--d:.25s">Soposop</span></div>
       </section>
-      <section class="sc cream" data-t="1700" data-label="Intro" data-intro>
+      <section class="sc cream on" data-t="1700" data-label="Intro" data-intro>
         <div class="im-line cond"><span class="w" style="--d:.05s">I'm</span><span class="pill" style="--d:.25s"><img src="work/marjorie.webp" alt="Marjorie Soposop"></span><span class="w" style="--d:.45s">Marjorie.</span></div>
       </section>
       <section class="sc cream" data-t="1100" data-label="Intro" data-intro>
@@ -651,7 +652,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
       <section class="sc amber" data-t="1400" data-label="Posters · Apps · Websites · Films">
         <div class="blast cond" style="--dur:1.4s"><span>Posters</span><span>Apps</span><span>Websites</span><span>Films</span></div>
       </section>
-      <section class="sc ink on" data-t="2000" data-label="Let's work together" data-end>
+      <section class="sc ink" data-t="2000" data-label="Let's work together" data-end>
         <div class="endwrap"><span class="endmark pop" style="--d:.05s">M.S.</span><span class="endsub fade" style="--d:.35s">Marjorie Soposop · Graphic Designer · UI/UX · Video</span><span class="end-cta fade" style="--d:.6s">Let's work together →</span></div>
       </section>
 
@@ -1053,7 +1054,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
     if (idx >= 0) vids(scenes[idx]).forEach((v) => (paused ? v.pause() : v.play().catch(() => {})));
   };
   const tick = (now) => {
-    const dt = last ? Math.min(now - last, 100) : 0; last = now;
+    const dt = last ? Math.min(now - last, 250) : 0; last = now;
     if (!paused) {
       pos += dt;
       if (pos >= total) pos = starts[loopStart];
@@ -1064,8 +1065,13 @@ canvas.still { display: block; width: 100%; height: 100%; }
   };
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; setPaused(); }, { threshold: .2 }).observe(reel);
   document.addEventListener('visibilitychange', setPaused);
-  show(0);
-  requestAnimationFrame(tick);
+  // start once her photo and the fonts are ready (at most 2.5 s), so the intro isn't missed while the page loads
+  const photo = reel.querySelector('.pill img');
+  const ready = Promise.all([
+    document.fonts ? document.fonts.ready : null,
+    photo && !photo.complete ? new Promise((r) => { photo.onload = photo.onerror = r; }) : null
+  ]);
+  Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { show(0); requestAnimationFrame(tick); });
 })();
 
 // FORHU short-form films: poster grid + player
