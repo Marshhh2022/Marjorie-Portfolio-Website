@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunwave music festival</title>
+<meta name="claude:search" content="A colourful website for a fictional three-day beach music festival. It opens on an illustrated sunset poster with a striped sun, sea, palms and a stage, then a countdown, a line-up by day, a ticket picker with quantities and a running total, practical info and a footer. A music festival, concert or event website design sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4e8,#1b0f1e);--ink:light-dark(#1b0f1e,#fff4e8);--soft:light-dark(#6d5560,#d8bfc8);
+--orange:#ff5a1f;--pink:#ff2e88;--sea:#0f6e8c;--line:light-dark(#f0d8c4,#3a2340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rubik Mono One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7.4vw,96px)}h2{font-size:clamp(30px,4.6vw,56px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--bg)}
+nav{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font-family:"Rubik Mono One",sans-serif;font-size:20px;text-decoration:none;margin-right:auto;color:var(--orange)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:500}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--ink);padding:8px 16px 16px}nav ul.open{display:flex}nav .btn{display:none}}
+.hero{background:var(--orange);color:#1b0f1e;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(40px,6vw,80px)}
+.hero .date{font-size:clamp(20px,2.4vw,28px);font-weight:700;margin-bottom:20px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+.count{background:var(--ink);color:var(--bg)}
+.count .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+.cd{display:flex;gap:clamp(16px,4vw,40px)}
+.cd div{text-align:center;font-size:14px}
+.cd b{display:block;font-family:"Rubik Mono One",sans-serif;font-size:clamp(34px,5vw,56px);font-weight:400;line-height:1;color:var(--orange)}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+.days button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:inherit;font:700 16px Rubik,sans-serif;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lineup{text-align:center}
+.lineup .top{font-family:"Rubik Mono One",sans-serif;font-size:clamp(34px,6vw,80px);line-height:1.05;color:var(--pink);margin-bottom:12px}
+.lineup .mid{font-family:"Rubik Mono One",sans-serif;font-size:clamp(20px,3vw,36px);line-height:1.3;margin-bottom:14px}
+.lineup .low{font-size:clamp(17px,2vw,22px);color:var(--soft);font-weight:500}
+.lineup .mid span+span::before,.lineup .low span+span::before{content:" · ";color:var(--orange)}
+.tix{background:var(--sea);color:#fff}
+.tix .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.tix .wrap{grid-template-columns:minmax(0,1fr)}}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff33}
+.tk b{display:block;font-size:19px}.tk small{opacity:.8;font-size:15px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.step output{min-width:2em;text-align:center;font-weight:700;font-size:19px}
+.sum{background:#fff;color:#1b0f1e;border-radius:18px;padding:24px}
+.sum .tot{font-family:"Rubik Mono One",sans-serif;font-size:40px;line-height:1;margin:8px 0 18px}
+.sum ul{list-style:none;padding:0;margin:0 0 16px;font-size:15px;color:#6d5560}
+#sent{display:none;margin-top:12px;font-size:15px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px;margin-top:28px}
+.info div{border-top:4px solid var(--orange);padding-top:16px}
+.info div:nth-child(2n){border-color:var(--pink)}
+footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top">SUNWAVE</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#lineup">Line-up</a></li><li><a href="#tickets">Tickets</a></li><li><a href="#info">Info</a></li></ul>
+  <a class="btn" href="#tickets">Get tickets</a>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div class="txt">
+   <p class="date">17 – 19 July · Coral Bay</p>
+   <h1>Three days of music on the beach</h1>
+   <p>Forty artists, two stages and the sea a few steps away. Camping, food stalls and swimming at sunrise.</p>
+   <a class="btn" href="#tickets">Get tickets</a>
+   <p class="note" style="margin-top:20px">Design sample for a fictional festival. All artist names are made up.</p>
+  </div>
+  <svg viewBox="0 0 560 520" role="img" aria-label="Striped sun setting over the sea behind a festival stage and palm trees">
+   <defs><clipPath id="sun"><circle cx="300" cy="250" r="170"/></clipPath>
+    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff2e88"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a8db0"/><stop offset="1" stop-color="#0f6e8c"/></linearGradient></defs>
+   <g clip-path="url(#sun)"><rect x="100" y="60" width="400" height="360" fill="url(#sg)"/>
+    <g fill="#ff5a1f"><rect x="100" y="300" width="400" height="10"/><rect x="100" y="326" width="400" height="14"/><rect x="100" y="356" width="400" height="18"/><rect x="100" y="390" width="400" height="22"/></g></g>
+   <rect x="0" y="380" width="560" height="140" fill="url(#sea)"/>
+   <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M220 404h60 M330 420h80 M250 440h40 M160 430h30"/></g>
+   <path d="M0 470 C120 450 260 470 560 455 V520 H0Z" fill="#ffd9a8"/>
+   <g transform="translate(330 330)">
+    <rect x="0" y="40" width="200" height="110" fill="#1b0f1e"/>
+    <path d="M-12 42 L100 0 L212 42Z" fill="#ff2e88"/>
+    <rect x="18" y="58" width="164" height="70" fill="#3a2340"/>
+    <circle cx="60" cy="90" r="14" fill="#ffd23f"/><circle cx="140" cy="90" r="14" fill="#ffd23f"/>
+    <rect x="86" y="80" width="28" height="48" fill="#ff5a1f"/>
+   </g>
+   <g fill="#1b0f1e">
+    <path d="M96 480 C100 380 92 320 70 250 l10 -2 C104 320 112 380 110 480Z"/>
+    <path d="M76 250 C40 230 10 240 0 260 C30 240 56 246 76 256Z M76 250 C60 210 30 200 10 210 C40 206 60 220 78 252Z M78 250 C100 214 130 210 150 220 C120 220 100 232 80 256Z M78 252 C120 240 150 256 160 280 C130 260 100 256 80 258Z M76 250 C80 220 70 200 54 190 C80 196 88 222 80 252Z"/>
+    <path d="M180 485 C182 420 176 380 160 340 l8 -2 C186 380 192 420 192 485Z"/>
+    <path d="M164 340 C140 326 120 330 110 344 C132 332 150 336 166 346Z M166 340 C186 318 210 318 222 330 C200 326 186 334 168 346Z M164 340 C164 316 152 302 140 298 C160 300 170 318 168 342Z"/>
+   </g>
+  </svg>
+ </div>
+</section>
+<section class="count band" style="padding-block:28px">
+ <div class="wrap"><h3 style="margin:0">Gates open in</h3><div class="cd" id="cd"></div></div>
+</section>
+<section class="band" id="lineup">
+ <div class="wrap">
+  <h2>Line-up</h2>
+  <div class="days" id="days"></div>
+  <div class="lineup" id="lu"></div>
+ </div>
+</section>
+<section class="tix band" id="tickets">
+ <div class="wrap">
+  <div><h2>Tickets</h2><div id="tk"></div></div>
+  <div class="sum">
+   <h3>Your order</h3>
+   <div class="tot" id="tot">$0</div>
+   <ul id="lines"><li>No tickets chosen yet</li></ul>
+   <button class="btn" id="buy" style="width:100%">Continue to checkout</button>
+   <p id="sent" role="status">This is a design sample, so there's no checkout.</p>
+  </div>
+ </div>
+</section>
+<section class="band" id="info"><div class="wrap"><h2>Good to know</h2><div class="info" id="infoList"></div></div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Sunwave Festival</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div></footer>
+<script>
+{
+const now=new Date();let y=now.getFullYear();let open=new Date(y,6,17,12);if(open<now)open=new Date(y+1,6,17,12);
+const cd=document.getElementById('cd');
+function tick(){let s=Math.max(0,Math.floor((open-new Date())/1000));const v=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'minutes']];
+ cd.innerHTML=v.map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}
+tick();setInterval(tick,30000);
+const lineup={Friday:[['Velvet Tides'],['Moss & Moon','Kito Rae','Paper Lantern Club'],['Lumo','Sandy Holt','Wave Theory','June Ocampo','Brasswork']],
+ Saturday:[['Neon Harbour'],['Ola Sky','Crane Street','Daisy Ferro'],['Hum','Little Lagoon','Ruben Tate','Glass Orchard Choir','Pina']],
+ Sunday:[['Coral Kings'],['Sela','Night Swim','The Low Fives'],['Odessa May','Tamarind','Big Shell','Rio Verde Band','Saltwater Twins']]};
+const dEl=document.getElementById('days'),lu=document.getElementById('lu');let day='Friday';
+function show(){dEl.innerHTML=Object.keys(lineup).map((d,i)=>`<button aria-pressed="${d===day}" data-d="${d}">${d} ${17+i} July</button>`).join('');
+ const [a,b,c]=lineup[day];lu.innerHTML=`<div class="top">${a[0]}</div><div class="mid">${b.map(x=>`<span>${x}</span>`).join('')}</div><div class="low">${c.map(x=>`<span>${x}</span>`).join('')}</div>`}
+dEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=b.dataset.d;show()}});show();
+const tix=[['Weekend pass','All three days',189],['Weekend + camping','Pass and a tent pitch',249],['Day ticket','Choose your day at the gate',79],['Under 16','With a paying adult',49]];
+const q=tix.map(()=>0),tk=document.getElementById('tk');
+tk.innerHTML=tix.map(([n,d,p],i)=>`<div class="tk"><div><b>${n} · $${p}</b><small>${d}</small></div><div class="step"><button data-i="${i}" data-s="-1" aria-label="Remove one ${n}">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Add one ${n}">+</button></div></div>`).join('');
+function sum(){let t=0;const l=[];tix.forEach(([n,,p],i)=>{document.getElementById('q'+i).textContent=q[i];if(q[i]){t+=q[i]*p;l.push(`<li>${q[i]} × ${n}</li>`)}});
+ document.getElementById('tot').textContent='$'+t.toLocaleString();document.getElementById('lines').innerHTML=l.join('')||'<li>No tickets chosen yet</li>'}
+tk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.min(10,Math.max(0,q[i]+ +b.dataset.s));sum()});
+q[0]=2;sum();
+document.getElementById('buy').addEventListener('click',()=>{document.getElementById('sent').style.display='block'});
+const info=[['Getting there','Free shuttle buses run from Coral Bay station every 15 minutes, from 10:00 until 02:00.'],['Camping','Bring your own tent or book a ready-pitched one. Showers and lockers are on site.'],['Food and drink','Thirty stalls with vegetarian and vegan options. Refill water for free at every bar.'],['Accessibility','A raised viewing platform, accessible toilets and free carer tickets. Ask us before you arrive.']];
+document.getElementById('infoList').innerHTML=info.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('');
+const btn=document.getElementById('menuBtn'),list=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',list.classList.toggle('open'))});
+list.addEventListener('click',e=>{if(e.target.tagName==='A')list.classList.remove('open')});
+document.getElementById('yr').textContent=now.getFullYear();
+}
+</script>
+</body>
+</html>

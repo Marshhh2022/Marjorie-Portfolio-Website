@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernwood coffee roasters</title>
+<meta name="claude:search" content="A one-page website for a fictional neighbourhood coffee roastery and café. It has a dark espresso header, an illustrated hero of a coffee cup and bean bag by a window, services, key figures, a tabbed menu with prices, opening hours with today marked and a contact form. A small business or café website design sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140c08);--ink:light-dark(#22140c,#f6ece2);--soft:light-dark(#6b5a4e,#c9b6a6);
+--dark:#2a1810;--latte:light-dark(#f4dcb8,#3a2619);--accent:#e8552d;--line:light-dark(#ead9c6,#3d2a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note{font-size:13px}
+header{position:sticky;top:0;z-index:10;background:var(--dark);color:#f6ece2}
+nav{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:"DM Serif Display",serif;font-size:22px;text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;border-radius:8px}
+nav ul a:hover{background:#ffffff1a}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--dark);padding:8px 16px 16px}nav ul.open{display:flex}nav .btn{display:none}}
+.hero{background:var(--dark);color:#f6ece2;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p{font-size:18px;color:#e2cfbd}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.steam{animation:rise 4s ease-in-out infinite;opacity:0}
+.steam:nth-of-type(2){animation-delay:1.3s}.steam:nth-of-type(3){animation-delay:2.6s}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}40%{opacity:.7}100%{transform:translateY(-30px);opacity:0}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.svc{border-top:2px solid var(--ink);padding-top:20px}
+.svc svg{width:48px;height:48px;margin-bottom:12px;color:var(--accent)}
+.about{background:var(--latte)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.figs b{display:block;font-family:"DM Serif Display",serif;font-size:clamp(40px,5vw,60px);font-weight:400;line-height:1;color:var(--accent)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 48px}
+.item{display:flex;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.item div{flex:1}.item small{display:block;color:var(--soft);font-size:14px}.item span{font-weight:600}
+.visit{background:var(--dark);color:#f6ece2}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
+@media(max-width:760px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+.hours{list-style:none;padding:0;margin:0 0 24px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff22}
+.hours li.today{color:var(--accent);font-weight:600}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500}
+input,textarea,select{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff0f;color:inherit}
+select option{color:#22140c}textarea{min-height:120px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+#sent{display:none;padding:16px;border-radius:10px;background:#ffffff14}
+footer{padding:32px max(5vw,16px);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{text-decoration:none;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="14" transform="rotate(30 16 16)" fill="#e8552d"/><path d="M9 26 C16 18 16 14 23 6" stroke="#2a1810" stroke-width="2.4" fill="none"/></svg>Fernwood</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#services">What we do</a></li><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn" href="#visit">Get in touch</a>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Small-batch coffee, roasted every morning</h1>
+   <p>Fernwood is a neighbourhood roastery and café. We source beans directly from growers, roast them in small batches, and pour them fresh at our counter.</p>
+   <div class="acts"><a class="btn" href="#menu">See the menu</a><a class="btn ghost" href="#visit">Find us</a></div>
+   <p class="note" style="margin-top:28px;color:#b9a491">Design sample for a fictional business.</p>
+  </div>
+  <svg viewBox="0 0 560 440" role="img" aria-label="A cup of coffee beside a bag of beans on a café counter">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a76c"/><stop offset="1" stop-color="#f4dcb8"/></linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ddd0"/></linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8552d"/><stop offset="1" stop-color="#b93d1c"/></linearGradient>
+    <clipPath id="win"><rect x="40" y="20" width="480" height="300" rx="200"/></clipPath>
+   </defs>
+   <rect x="40" y="20" width="480" height="300" rx="200" fill="url(#sky)"/>
+   <g clip-path="url(#win)"><circle cx="390" cy="150" r="58" fill="#fff3dc"/><path d="M40 260 C140 210 220 240 300 220 S460 190 520 230 V330 H40Z" fill="#d98c5f" opacity=".55"/><path d="M40 290 C150 260 260 285 360 262 S480 260 520 275 V330 H40Z" fill="#b8693f" opacity=".7"/></g>
+   <rect x="276" y="20" width="8" height="300" fill="#2a1810" opacity=".9"/>
+   <rect x="0" y="318" width="560" height="122" fill="#4a2c1d"/><rect x="0" y="318" width="560" height="10" fill="#6a4330"/>
+   <ellipse cx="398" cy="330" rx="88" ry="10" fill="#1d100a" opacity=".5"/>
+   <path d="M330 140 L466 140 L478 328 L318 328 Z" fill="url(#bag)"/><path d="M330 140 L466 140 L462 166 L334 166 Z" fill="#8f2f15"/>
+   <rect x="350" y="200" width="96" height="74" rx="6" fill="#f6ece2"/>
+   <text x="398" y="232" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="20" fill="#2a1810">Fernwood</text>
+   <text x="398" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#6b5a4e">house blend</text>
+   <ellipse cx="200" cy="332" rx="120" ry="12" fill="#1d100a" opacity=".5"/>
+   <ellipse cx="200" cy="320" rx="122" ry="18" fill="#e9ddd0"/><ellipse cx="200" cy="314" rx="100" ry="12" fill="#ffffff"/>
+   <path d="M282 232 C330 232 330 290 274 292" stroke="#e9ddd0" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <path d="M112 206 H288 C288 266 260 312 200 312 C140 312 112 266 112 206Z" fill="url(#cup)"/>
+   <ellipse cx="200" cy="206" rx="88" ry="20" fill="#ffffff"/><ellipse cx="200" cy="208" rx="76" ry="14" fill="#5a3320"/>
+   <path d="M176 206 c10 -8 38 -8 48 0 c-10 6 -38 6 -48 0Z" fill="#c98d5e"/>
+   <g fill="#3a2016"><ellipse cx="78" cy="338" rx="12" ry="8" transform="rotate(-20 78 338)"/><ellipse cx="104" cy="350" rx="12" ry="8" transform="rotate(25 104 350)"/><ellipse cx="300" cy="352" rx="12" ry="8" transform="rotate(10 300 352)"/></g>
+   <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"><path class="steam" d="M180 180 c-14 -20 14 -30 0 -54"/><path class="steam" d="M204 176 c-14 -20 14 -30 0 -60"/><path class="steam" d="M228 180 c-14 -20 14 -30 0 -54"/></g>
+  </svg>
+ </div>
+</section>
+<section class="band" id="services"><div class="wrap"><h2>What we do</h2><p>Three ways to enjoy our coffee, whether you stop by or brew at home.</p><div class="grid3" id="svcList"></div></div></section>
+<section class="about band" id="about"><div class="wrap"><div><h2>A roastery with a front door</h2><p>We started Fernwood to bring roasting out from behind closed doors. Our drum roaster sits right beside the counter, so you can watch the day's batch while you wait.</p><p>Every coffee we sell is traceable to the farm it came from, and our menu changes with the harvest seasons.</p></div><div class="figs" id="figs"></div></div></section>
+<section class="band" id="menu"><div class="wrap"><h2>Menu</h2><div class="tabs" role="tablist" id="tabs"></div><div class="items" id="items" role="tabpanel"></div></div></section>
+<section class="visit band" id="visit">
+ <div class="wrap">
+  <div><h2>Visit us</h2><p>14 Alder Street, Riverside<br>Phone: (555) 014-2290</p><ul class="hours" id="hours"></ul></div>
+  <div><h3>Send us a message</h3>
+   <form id="form">
+    <div class="row2"><label>Name<input id="f-name" required autocomplete="name"></label><label>Email<input id="f-email" type="email" required autocomplete="email"></label></div>
+    <label>Topic<select id="f-topic"><option>General question</option><option>Wholesale</option><option>Private event</option><option>Subscription</option></select></label>
+    <label>Message<textarea id="f-msg" required></textarea></label>
+    <div><button class="btn" type="submit">Send message</button></div>
+    <div id="sent" role="status">Thanks! This is a design sample, so the message wasn't sent anywhere.</div>
+   </form>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Fernwood Coffee Roasters</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+{
+const icons={cup:'<path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28Z M34 22h4a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 6c-3 4 3 6 0 10M24 6c-3 4 3 6 0 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ bean:'<ellipse cx="24" cy="24" rx="13" ry="18" transform="rotate(30 24 24)" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 38C24 28 24 20 34 10" fill="none" stroke="currentColor" stroke-width="3"/>',
+ box:'<path d="M6 16 24 8l18 8v18l-18 8-18-8Z M6 16l18 8 18-8 M24 24v18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'};
+const services=[['cup','Café','Espresso, pour-over and seasonal drinks made with beans roasted that same week.'],['bean','Fresh beans','Whole or ground, in 250 g and 1 kg bags, roasted to order and dated on the label.'],['box','Subscriptions','A new single-origin coffee delivered every two or four weeks. Pause any time.']];
+document.getElementById('svcList').innerHTML=services.map(([i,t,d])=>`<div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+const figs=[['2018','year we opened'],['12','growers we buy from'],['40 kg','roasted each day'],['6','coffees on the menu']];
+document.getElementById('figs').innerHTML=figs.map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('');
+const menu={Coffee:[['Espresso','Double shot, house blend','3.00'],['Flat white','Espresso with steamed milk','4.20'],['Pour-over','Choose any single origin','4.80'],['Cold brew','Steeped 18 hours','4.50'],['Cappuccino','Espresso, milk and foam','4.20'],['Filter of the day','Refills are free','3.20']],
+ 'Other drinks':[['Chai latte','Spiced black tea with milk','4.40'],['Hot chocolate','Dark chocolate, whole milk','4.00'],['Loose-leaf tea',"Ask for today's selection",'3.50'],['Fresh lemonade','Made each morning','3.80']],
+ Food:[['Almond croissant','Baked by our neighbours','3.90'],['Banana bread','Toasted with butter','3.40'],['Breakfast toast','Sourdough, avocado, chili','8.50'],['Granola bowl','Yoghurt, fruit, honey','7.20']]};
+const tabs=document.getElementById('tabs'),items=document.getElementById('items');
+function show(k){tabs.innerHTML=Object.keys(menu).map(t=>`<button role="tab" aria-selected="${t===k}" data-k="${t}">${t}</button>`).join('');
+ items.innerHTML=menu[k].map(([n,d,p])=>`<div class="item"><div>${n}<small>${d}</small></div><span>$${p}</span></div>`).join('')}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});show('Coffee');
+const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],times=['7:00 – 17:00','7:00 – 17:00','7:00 – 17:00','7:00 – 17:00','7:00 – 18:00','8:00 – 18:00','9:00 – 15:00'],today=(new Date().getDay()+6)%7;
+document.getElementById('hours').innerHTML=days.map((d,i)=>`<li class="${i===today?'today':''}"><span>${d}${i===today?' (today)':''}</span><span>${times[i]}</span></li>`).join('');
+const btn=document.getElementById('menuBtn'),list=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',list.classList.toggle('open'))});
+list.addEventListener('click',e=>{if(e.target.tagName==='A'){list.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

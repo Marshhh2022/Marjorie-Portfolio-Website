@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Peaks lodge</title>
+<meta name="claude:search" content="A website for a fictional mountain lodge and hotel. It opens on an illustrated alpine landscape at dawn with a booking panel that works out nights and price, then rooms with rates, seasonal activities, a getting-here section and a footer. A hotel, resort or travel booking website design sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1626);--ink:light-dark(#13233a,#eef2f8);--soft:light-dark(#5b6b80,#a9b6c8);
+--deep:#13233a;--sun:#ff8a3d;--snow:light-dark(#eef3f9,#14223a);--line:light-dark(#dbe3ee,#24354f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;background:var(--sun);color:#13233a;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+nav{display:flex;align-items:center;gap:16px;min-height:72px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font-family:Marcellus,serif;font-size:22px;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;background:var(--deep);padding:8px;border-radius:8px}nav ul.open{display:flex}}
+.hero{position:relative;background:var(--deep);color:#fff;min-height:min(92vh,820px);display:grid;align-items:end}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding:120px max(5vw,16px) 40px}
+.hero p{font-size:18px;color:#e7edf7;text-shadow:0 1px 8px #0006}
+.book{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end;background:#fff;color:#13233a;padding:18px;border-radius:10px;margin-top:28px;box-shadow:0 20px 50px #0a142a55}
+.book label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.book input,.book select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1px solid #cfd8e4;border-radius:6px;background:#fff;color:#13233a}
+#quote{grid-column:1/-1;font-size:15px;color:#41536b;margin:0}
+#quote b{color:#13233a}
+@media(max-width:900px){.book{grid-template-columns:repeat(2,minmax(0,1fr))}.book .btn{grid-column:1/-1}}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px;margin-top:32px}
+.room{border-radius:10px;overflow:hidden;background:var(--snow)}
+.room div{padding:20px}
+.room ul{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:0 0 14px;list-style:none;color:var(--soft);font-size:15px}
+.price{font-size:15px;color:var(--soft)}.price b{font-family:Marcellus,serif;font-size:32px;font-weight:400;color:var(--ink)}
+.season{background:var(--deep);color:#fff}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:32px;margin-top:28px}
+.seasons h3{color:var(--sun)}
+.seasons li{padding:8px 0;border-top:1px solid #ffffff26;list-style:none}
+.seasons ul{padding:0;margin:0}
+.where .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:760px){.where .wrap{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps b{min-width:5.5em;font-family:Marcellus,serif;font-size:22px;font-weight:400;color:var(--sun)}
+footer{background:var(--deep);color:#c9d4e4;padding:32px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M0 22 11 4l6 9 4-5 9 14Z" fill="#fff"/><path d="M11 4l3 5-3 2-2-2Z" fill="#ff8a3d"/></svg>Atlas Peaks</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#rooms">Rooms</a></li><li><a href="#seasons">Seasons</a></li><li><a href="#where">Getting here</a></li></ul>
+ </nav>
+</header>
+<section class="hero" id="top">
+ <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3358"/><stop offset=".7" stop-color="#f2a06b"/></linearGradient>
+   <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa4c4"/><stop offset="1" stop-color="#c7a7a0"/></linearGradient>
+  </defs>
+  <rect width="1440" height="820" fill="url(#sky)"/>
+  <circle cx="1040" cy="470" r="70" fill="#ffd9a8"/>
+  <path d="M0 560 L240 330 L380 440 L560 250 L760 470 L940 340 L1120 480 L1300 300 L1440 420 V820 H0Z" fill="url(#m1)"/>
+  <path d="M560 250 L610 300 L585 310 L560 290 L530 320 L515 300Z M1300 300 L1345 345 L1318 352 L1290 330 L1270 345 L1260 335Z" fill="#fff"/>
+  <path d="M0 640 L180 460 L330 580 L520 400 L720 600 L900 470 L1080 610 L1260 470 L1440 580 V820 H0Z" fill="#4d6487"/>
+  <path d="M520 400 L560 440 L535 446 L515 430 L495 446 L485 436Z M1260 470 L1295 505 L1272 510 L1255 495 L1238 506Z" fill="#e9eef6"/>
+  <path d="M0 720 C240 650 480 690 720 660 S1200 640 1440 690 V820 H0Z" fill="#26395a"/>
+  <g fill="#15243c">
+   <path d="M90 720 l26 -80 l26 80Z M150 730 l20 -60 l20 60Z M1250 700 l28 -90 l28 90Z M1310 712 l22 -66 l22 66Z M1180 716 l18 -54 l18 54Z"/>
+  </g>
+  <g transform="translate(300 600)">
+   <rect x="0" y="40" width="200" height="90" fill="#3a2a22"/>
+   <path d="M-20 44 L100 -20 L220 44Z" fill="#1d2a40"/>
+   <path d="M-20 44 L100 -20 L100 -8 L-6 50Z" fill="#eef3f9"/>
+   <rect x="22" y="66" width="34" height="30" fill="#ffc46b"/><rect x="82" y="66" width="34" height="30" fill="#ffc46b"/><rect x="142" y="66" width="34" height="30" fill="#ffc46b"/>
+   <rect x="90" y="104" width="20" height="26" fill="#ffc46b"/>
+  </g>
+  <rect y="760" width="1440" height="60" fill="#13233a"/>
+ </svg>
+ <div class="wrap">
+  <h1>A quiet lodge above the tree line</h1>
+  <p>Twenty rooms, wood fires and trailheads at the door. Ski in winter, hike all summer.</p>
+  <form class="book" id="book">
+   <label>Check in<input type="date" id="in" required></label>
+   <label>Check out<input type="date" id="out" required></label>
+   <label>Guests<select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+   <label>Room<select id="room"></select></label>
+   <button class="btn" type="submit">Check availability</button>
+   <p id="quote" role="status"></p>
+  </form>
+  <p class="note" style="margin-top:14px">Design sample for a fictional lodge.</p>
+ </div>
+</section>
+<section class="band" id="rooms"><div class="wrap"><h2>Rooms</h2><p>Every room faces the valley and has its own wood stove. Breakfast is included.</p><div class="rooms" id="roomList"></div></div></section>
+<section class="season band" id="seasons"><div class="wrap"><h2>Two seasons, one mountain</h2><div class="seasons" id="seasonList"></div></div></section>
+<section class="where band" id="where">
+ <div class="wrap">
+  <div><h2>Getting here</h2><p>The lodge sits at the end of Pass Road, 2,100 m up. In winter we collect guests from the valley station by snowcat.</p><p>Phone: (555) 018-4410<br>Email: stay@atlaspeaks.example</p></div>
+  <ul class="steps" id="steps"></ul>
+ </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Atlas Peaks Lodge</span><a href="#top" style="color:inherit">Back to top ↑</a></div></footer>
+<script>
+{
+const rooms=[
+ {n:'Valley room',d:'Queen bed, window seat',size:'22 m²',max:2,p:180,c:'#c98b5a'},
+ {n:'Summit suite',d:'King bed, private balcony',size:'34 m²',max:2,p:260,c:'#ff8a3d'},
+ {n:'Family loft',d:'Queen bed and two bunks',size:'40 m²',max:4,p:310,c:'#7f9bc4'}];
+const art=c=>`<svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#dfe6ef"/><rect x="250" y="30" width="110" height="90" fill="#9fb6d6"/><path d="M250 120 L285 70 L315 100 L330 85 L360 120Z" fill="#fff"/><rect x="250" y="30" width="110" height="90" fill="none" stroke="#3a2a22" stroke-width="8"/><rect x="0" y="160" width="400" height="40" fill="#b78f6e"/><rect x="40" y="110" width="180" height="56" rx="6" fill="#fff"/><rect x="40" y="96" width="180" height="20" rx="6" fill="${c}"/><rect x="34" y="70" width="14" height="96" fill="#3a2a22"/><rect x="56" y="100" width="50" height="16" rx="8" fill="#f3f5f8"/></svg>`;
+document.getElementById('roomList').innerHTML=rooms.map(r=>`<article class="room">${art(r.c)}<div><h3>${r.n}</h3><ul><li>${r.d}</li><li>${r.size}</li><li>Up to ${r.max} guests</li></ul><span class="price"><b>$${r.p}</b> a night</span></div></article>`).join('');
+const sel=document.getElementById('room');sel.innerHTML=rooms.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()+14),b=new Date(t.getFullYear(),t.getMonth(),t.getDate()+17);
+const inEl=document.getElementById('in'),outEl=document.getElementById('out'),g=document.getElementById('guests'),q=document.getElementById('quote');
+inEl.value=iso(a);outEl.value=iso(b);inEl.min=iso(t);
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function quote(){
+ const r=rooms[sel.value];if(!inEl.value||!outEl.value){q.textContent='Choose your dates.';return}
+ const n=Math.round((parse(outEl.value)-parse(inEl.value))/864e5);
+ if(n<1){q.textContent='Check out must be after check in.';return}
+ if(+g.value>r.max){q.textContent=`The ${r.name||r.n} sleeps up to ${r.max}. Try the Family loft.`;return}
+ q.innerHTML=`${n} night${n>1?'s':''} in the ${r.n}: <b>$${(n*r.p).toLocaleString()}</b> including breakfast.`;
+}
+[inEl,outEl,g,sel].forEach(e=>e.addEventListener('change',quote));quote();
+document.getElementById('book').addEventListener('submit',e=>{e.preventDefault();quote();q.innerHTML+=' This is a design sample, so no booking was made.'});
+const seasons=[['Winter · December to April',['Ski-in, ski-out from the east lift','Ski room with boot dryers','Snowshoe tours at dawn','Sauna and outdoor hot tub']],['Summer · June to September',['Trailheads for 14 marked hikes','Guided via ferrata, twice a week','Mountain bike rental','Packed lunches from the kitchen']]];
+document.getElementById('seasonList').innerHTML=seasons.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const steps=[['2 h 40','Train from the city to the valley'],['15 min','Shuttle to the valley station'],['25 min','Snowcat or car up Pass Road']];
+document.getElementById('steps').innerHTML=steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+const btn=document.getElementById('menuBtn'),list=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',list.classList.toggle('open'))});
+list.addEventListener('click',e=>{if(e.target.tagName==='A')list.classList.remove('open')});
+document.getElementById('yr').textContent=t.getFullYear();
+}
+</script>
+</body>
+</html>

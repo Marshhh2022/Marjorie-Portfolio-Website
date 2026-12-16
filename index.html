@@ -412,6 +412,27 @@ canvas.still { display: block; width: 100%; height: 100%; }
   .phone { width: min(280px, 80vw); justify-self: center; }
 }
 
+.sites { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 32px); }
+.sites .uiux-head .title { font-size: var(--step-3); margin-top: 12px; }
+.site-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.site-tab {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; cursor: pointer;
+  font: inherit; color: var(--mist); background: transparent; border: 1px solid var(--faint); border-radius: 8px; padding: 14px 16px;
+  transition: border-color .25s, color .25s, background .25s;
+}
+.site-tab:hover { color: var(--bone); border-color: rgba(243,237,228,.35); }
+.site-tab[aria-selected="true"] { color: var(--bone); background: var(--smoke); border-color: var(--amber); }
+.site-tab .dot { width: 22px; height: 6px; border-radius: 3px; background: var(--c); }
+.site-tab strong { font-family: var(--display); font-weight: 400; font-size: var(--step-1); line-height: 1.1; color: var(--bone); }
+.site-tab span.kind { font-size: .82em; }
+.site-live .chrome { gap: 6px; }
+.site-live .chrome span { flex: 1; min-width: 0; }
+.site-open { flex: none; text-decoration: none; color: var(--amber); font-size: .66rem; }
+.site-open:hover { text-decoration: underline; }
+.site-viewport { position: relative; height: clamp(420px, 70vh, 760px); overflow: hidden; background: #fff; }
+.site-viewport iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+@media (max-width: 860px) { .site-tabs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+
 .uiux { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 48px); }
 .uiux-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
 .uiux-head .title { font-size: var(--step-3); margin-top: 12px; }
@@ -719,6 +740,24 @@ canvas.still { display: block; width: 100%; height: 100%; }
         </div>
       </div>
       <p class="label site-hint">Scroll inside the window to see the whole page</p>
+    </article>
+
+    <article class="sites" id="websites">
+      <div class="uiux-head">
+        <div>
+          <span class="label">Website design · 5 concepts</span>
+          <h3 class="title">Website <span class="sm it">design</span> Concepts</h3>
+        </div>
+        <div class="uiux-intro">
+          <p>Landing pages for five different industries, each with its own type, color and illustration. They're working pages: switch the pricing, pick tickets, book dates and browse menus right here.</p>
+        </div>
+      </div>
+      <div class="site-tabs" role="tablist" aria-label="Website concepts" id="site-tabs"></div>
+      <div class="browser site-live">
+        <div class="chrome"><i></i><i></i><i></i><span id="site-url"></span><a class="site-open label" id="site-open" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="site-viewport" id="site-viewport"><iframe id="site-frame" title="Website concept" loading="lazy"></iframe></div>
+      </div>
+      <p class="label site-hint">Scroll and click inside the window. It's the real site.</p>
     </article>
 
     <article class="uiux" id="uiux">
@@ -1131,6 +1170,37 @@ canvas.still { display: block; width: 100%; height: 100%; }
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { vid.pause(); });
   dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1, true); if (e.key === 'ArrowRight') show(cur + 1, true); });
+})();
+
+// Website concepts: the real pages, shown at desktop width and scaled to fit the frame
+(function () {
+  const sites = [
+    ['ledgerly', 'Ledgerly', 'SaaS product site', '#00a862'],
+    ['sunwave', 'Sunwave', 'Music festival', '#ff2e88'],
+    ['atlas', 'Atlas Peaks', 'Mountain lodge', '#ff8a3d'],
+    ['pulse', 'Pulse', 'Fitness studio', '#ff3b30'],
+    ['fernwood', 'Fernwood', 'Coffee roasters', '#e8552d']
+  ];
+  const tabs = document.getElementById('site-tabs'), vp = document.getElementById('site-viewport'), frame = document.getElementById('site-frame');
+  const url = document.getElementById('site-url'), open = document.getElementById('site-open');
+  const DESK = 1440;
+  tabs.innerHTML = sites.map(([k, n, kind, c], i) =>
+    `<button type="button" role="tab" class="site-tab" data-i="${i}" aria-selected="${!i}" style="--c:${c}"><i class="dot"></i><strong>${n}</strong><span class="kind">${kind}</span></button>`).join('');
+  const fit = () => {
+    const w = vp.clientWidth, h = vp.clientHeight;
+    // below tablet width, show the site's own mobile layout instead of shrinking the desktop one
+    const s = w < 700 ? 1 : w / DESK, fw = w < 700 ? w : DESK;
+    frame.style.width = fw + 'px'; frame.style.height = (h / s) + 'px'; frame.style.transform = `scale(${s})`;
+  };
+  const pick = (i) => {
+    const [k, n] = sites[i];
+    frame.src = `work/web/sites/${k}.html`; frame.title = `${n} website concept`;
+    url.textContent = `${n} · website concept`; open.href = `work/web/sites/${k}.html`;
+    tabs.querySelectorAll('.site-tab').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('.site-tab'); if (b) pick(+b.dataset.i); });
+  new ResizeObserver(fit).observe(vp);
+  fit(); pick(0);
 })();
 
 // Chumme phone mockup: swipe through each flow's screens

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse fitness studio</title>
+<meta name="claude:search" content="A bold website for a fictional fitness studio. It has a red hero with large condensed type and drawn gym equipment, a weekly class timetable by day with spots left, membership plans with a monthly or yearly switch, coaches and a trial class form. A gym, fitness or sports club website design sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0d0d0d,#f5f5f5);--soft:light-dark(#5e5e5e,#a5a5a5);
+--red:#ff3b30;--gray:light-dark(#f2f2f2,#1b1b1b);--line:light-dark(#e2e2e2,#2c2c2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0 0 .4em;text-transform:uppercase}
+h1{font-size:clamp(52px,9vw,120px)}h2{font-size:clamp(40px,6vw,72px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:3px solid var(--ink)}
+nav{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font-family:Anton,sans-serif;font-size:28px;text-decoration:none;margin-right:auto;letter-spacing:.02em}
+.logo span{color:var(--red)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:700}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:67px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:3px solid var(--ink)}nav ul.open{display:flex}nav .btn{display:none}}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:19px;font-weight:500}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.days{display:flex;gap:6px;overflow-x:auto;margin:24px 0}
+.days button{flex:none;min-height:48px;min-width:64px;border:2px solid var(--ink);background:transparent;color:inherit;font:700 16px Inter,sans-serif;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cls{list-style:none;padding:0;margin:0}
+.cls li{display:grid;grid-template-columns:6em minmax(0,1fr) minmax(0,10em);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.cls time{font-family:Anton,sans-serif;font-size:26px}
+.cls b{display:block;font-size:18px}.cls small{color:var(--soft);font-size:15px}
+.bar{height:8px;background:var(--gray);margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}
+.cls .full{color:var(--red);font-weight:700}
+@media(max-width:560px){.cls li{grid-template-columns:4.5em minmax(0,1fr)}.cls li>div:last-child{grid-column:2}}
+.plans-sec{background:var(--gray)}
+.toggle{display:inline-flex;border:2px solid var(--ink);margin:12px 0 28px}
+.toggle button{min-height:44px;padding:0 18px;border:0;background:transparent;color:inherit;font:700 16px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.plan{background:var(--bg);padding:28px;border:3px solid transparent;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--red)}
+.plan .amt{font-family:Anton,sans-serif;font-size:56px;line-height:1}
+.plan ul{padding:0;margin:16px 0 24px;list-style:none;flex:1}
+.plan li{padding:6px 0;border-top:1px solid var(--line)}
+.coaches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;margin-top:28px}
+.coach svg{width:100%;aspect-ratio:1;margin-bottom:12px}
+.coach small{color:var(--soft);font-size:15px}
+.trial{background:var(--ink);color:var(--bg)}
+.trial .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:760px){.trial .wrap{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700}
+input,select{font:inherit;font-size:16px;min-height:52px;padding:10px 14px;border:2px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:inherit}
+select option{color:#0d0d0d;background:#fff}
+#sent{display:none;padding:16px;background:var(--red);color:#fff}
+footer{padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-weight:700}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top">PULSE<span>.</span></a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5"/></svg></button>
+  <ul id="navList"><li><a href="#timetable">Timetable</a></li><li><a href="#plans">Membership</a></li><li><a href="#coaches">Coaches</a></li></ul>
+  <a class="btn red" href="#trial">Free class</a>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Strength. Cardio. Every day.</h1>
+   <p>Small-group classes of twelve or fewer, led by coaches who know your name. Your first class is free.</p>
+   <a class="btn" href="#trial" style="margin-top:12px">Book a free class</a>
+   <p class="note" style="margin-top:24px">Design sample for a fictional studio.</p>
+  </div>
+  <svg viewBox="0 0 520 460" role="img" aria-label="A kettlebell, a dumbbell and a skipping rope">
+   <ellipse cx="260" cy="430" rx="230" ry="18" fill="#b8231b"/>
+   <path d="M60 300 C40 160 200 120 210 260" fill="none" stroke="#0d0d0d" stroke-width="10"/>
+   <rect x="40" y="290" width="40" height="22" rx="6" fill="#fff"/><rect x="194" y="254" width="22" height="40" rx="6" fill="#fff"/>
+   <path d="M240 210 a70 70 0 0 1 140 0" fill="none" stroke="#0d0d0d" stroke-width="30"/>
+   <circle cx="310" cy="320" r="110" fill="#0d0d0d"/>
+   <path d="M240 260 a110 110 0 0 1 60 -48" fill="none" stroke="#4a4a4a" stroke-width="14" stroke-linecap="round"/>
+   <rect x="280" y="300" width="60" height="40" fill="#ff3b30"/>
+   <text x="310" y="328" text-anchor="middle" font-family="Anton,sans-serif" font-size="24" fill="#fff">16</text>
+   <rect x="40" y="380" width="300" height="20" rx="4" fill="#e9e9e9"/>
+   <rect x="20" y="346" width="40" height="88" rx="8" fill="#0d0d0d"/><rect x="62" y="360" width="22" height="60" rx="6" fill="#262626"/>
+   <rect x="300" y="346" width="40" height="88" rx="8" fill="#0d0d0d"/><rect x="278" y="360" width="22" height="60" rx="6" fill="#262626"/>
+   <rect x="24" y="350" width="8" height="80" rx="4" fill="#4a4a4a"/>
+  </svg>
+ </div>
+</section>
+<section class="band" id="timetable">
+ <div class="wrap">
+  <h2>This week's classes</h2>
+  <div class="days" id="days"></div>
+  <ul class="cls" id="cls"></ul>
+ </div>
+</section>
+<section class="plans-sec band" id="plans">
+ <div class="wrap">
+  <h2>Membership</h2>
+  <div class="toggle" id="bill"><button aria-pressed="true" data-y="0">Monthly</button><button aria-pressed="false" data-y="1">Yearly, 2 months free</button></div>
+  <div class="plans" id="planList"></div>
+ </div>
+</section>
+<section class="band" id="coaches"><div class="wrap"><h2>Coaches</h2><div class="coaches" id="coachList"></div></div></section>
+<section class="trial band" id="trial">
+ <div class="wrap">
+  <div><h2>Try a class free</h2><p>Pick a class and we'll save you a spot. Bring water and trainers; we have everything else.</p><p>88 Mill Lane, Eastside<br>Phone: (555) 016-7781</p></div>
+  <form id="form">
+   <label>Name<input id="f-name" required autocomplete="name"></label>
+   <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
+   <label>Class<select id="f-class"></select></label>
+   <button class="btn red" type="submit">Save my spot</button>
+   <div id="sent" role="status">Spot saved! This is a design sample, so nothing was booked.</div>
+  </form>
+ </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Pulse Studio</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+{
+const types={Strength:'Barbell and kettlebell work',HIIT:'Short, hard intervals',Cycle:'Indoor bike, music on',Mobility:'Stretching and control',Boxing:'Pads, bags and footwork'};
+const coach=['Dani','Marcus','Priya','Theo'];
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const plan=[
+ [['06:30','HIIT',0,9],['12:15','Cycle',2,12],['18:00','Strength',1,11],['19:15','Boxing',3,6]],
+ [['07:00','Strength',1,12],['12:15','Mobility',2,4],['18:30','HIIT',0,12],['19:30','Cycle',2,8]],
+ [['06:30','Cycle',2,7],['12:15','HIIT',0,10],['18:00','Boxing',3,12],['19:15','Mobility',2,5]],
+ [['07:00','Strength',1,8],['12:15','Cycle',2,11],['18:30','HIIT',3,12],['19:30','Strength',1,6]],
+ [['06:30','HIIT',0,12],['12:15','Boxing',3,9],['17:30','Cycle',2,10]],
+ [['09:00','Strength',1,12],['10:15','HIIT',0,11],['11:30','Mobility',2,7]],
+ [['10:00','Cycle',2,6],['11:15','Mobility',2,9]]];
+const dEl=document.getElementById('days'),cEl=document.getElementById('cls');
+let day=(new Date().getDay()+6)%7;
+function draw(){
+ dEl.innerHTML=days.map((d,i)=>`<button aria-pressed="${i===day}" data-i="${i}">${d}</button>`).join('');
+ cEl.innerHTML=plan[day].map(([t,k,c,b])=>{const left=12-b;return `<li><time>${t}</time><div><b>${k}</b><small>${types[k]} · with ${coach[c]}</small></div><div>${left?`${left} of 12 spots left`:'<span class="full">Full, join waitlist</span>'}<div class="bar"><i style="width:${b/12*100}%"></i></div></div></li>`}).join('');
+}
+dEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=+b.dataset.i;draw()}});draw();
+const plans=[['Drop-in',[22,0],'One class, any time',['Any class on the timetable','Towel and locker']],['Unlimited',[119,1190],'Most popular',['Unlimited classes','Free trial class for a friend each month','Progress check every 6 weeks'],1],['Eight a month',[89,890],'For two classes a week',['8 classes each month','Unused classes roll over once']]];
+const pEl=document.getElementById('planList'),bill=document.getElementById('bill');let yr=0;
+function prices(){pEl.innerHTML=plans.map(([n,p,s,l,hot])=>{const one=!p[1];const a=one?p[0]:p[yr];return `<div class="plan${hot?' hot':''}"><h3>${n}</h3><small>${s}</small><div class="amt">$${a}</div><small>${one?'per class':yr?'per year':'per month'}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${hot?' red':''}" href="#trial">Start with a free class</a></div>`}).join('')}
+bill.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;yr=+b.dataset.y;[...bill.children].forEach(x=>x.setAttribute('aria-pressed',x===b));prices()});prices();
+const coaches=[['Dani','Strength and HIIT','#ff3b30'],['Marcus','Strength','#0d0d0d'],['Priya','Cycle and mobility','#ff8f87'],['Theo','Boxing','#5e5e5e']];
+document.getElementById('coachList').innerHTML=coaches.map(([n,r,c])=>`<div class="coach"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${c}"/><circle cx="100" cy="82" r="38" fill="#f1d3bf"/><path d="M62 74 a38 38 0 0 1 76 0 c-14 -12 -60 -12 -76 0Z" fill="#2a2a2a"/><path d="M30 200 c8 -60 40 -74 70 -74 s62 14 70 74Z" fill="#f5f5f5"/></svg><h3>${n}</h3><small>${r}</small></div>`).join('');
+document.getElementById('f-class').innerHTML=plan.flatMap((d,i)=>d.map(([t,k])=>`<option>${days[i]} ${t} · ${k}</option>`)).join('');
+const btn=document.getElementById('menuBtn'),list=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',list.classList.toggle('open'))});
+list.addEventListener('click',e=>{if(e.target.tagName==='A')list.classList.remove('open')});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
