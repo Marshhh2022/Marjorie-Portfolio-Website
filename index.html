@@ -238,6 +238,14 @@ canvas.still { display: block; width: 100%; height: 100%; }
 @keyframes wallUp { from { transform: translateY(-6%); } to { transform: translateY(-30%); } }
 @keyframes wallDown { from { transform: translateY(-30%); } to { transform: translateY(-6%); } }
 @media (max-width: 700px) { .wcol:nth-child(n+5) { display: none; } }
+.webcut { position: relative; z-index: 2; width: 62cqw; max-width: 92%; border-radius: 1cqw; overflow: hidden; background: #fff; box-shadow: 0 3cqw 7cqw -2cqw rgba(0,0,0,.6); }
+.webcut .bar { height: 2.4cqw; min-height: 14px; background: #ECE8E2; display: flex; gap: .55cqw; align-items: center; padding-left: 1.2cqw; }
+.webcut .bar i { width: .75cqw; height: .75cqw; min-width: 6px; min-height: 6px; border-radius: 50%; background: #C9C2B8; }
+.webshot { height: 34cqw; overflow: hidden; }
+.webshot img { width: 100%; display: block; }
+.sc.on .webshot img { animation: webPan 1.6s cubic-bezier(.5,0,.3,1) .25s both; }
+@keyframes webPan { from { transform: translateY(0); } to { transform: translateY(-42%); } }
+@media (max-width: 700px) { .webcut { width: 86cqw; } .webshot { height: 60cqw; } }
 .blast { position: relative; height: 1em; font-size: 20cqw; width: 100%; }
 .blast span { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
 .sc.on .blast span:nth-child(1) { animation: sw1 var(--dur, 1.4s) steps(1) both; }
@@ -580,6 +588,30 @@ canvas.still { display: block; width: 100%; height: 100%; }
           <div class="wcol up" style="--wd:3.3s"><div class="wrun"><img src="work/10.png" alt=""><img class="film" src="video/reels/age-of-answers.jpg" alt=""><img class="tall" src="work/uiux/screens/circles-01.png" alt=""><img src="work/18.webp" alt=""><img src="work/8.webp" alt=""></div><div class="wrun" aria-hidden="true"><img src="work/10.png" alt=""><img class="film" src="video/reels/age-of-answers.jpg" alt=""><img class="tall" src="work/uiux/screens/circles-01.png" alt=""><img src="work/18.webp" alt=""><img src="work/8.webp" alt=""></div></div>
         </div>
       </section>
+      <section class="sc ink" data-t="1600" data-label="Website · Ledgerly" style="background:#00a862">
+        <div class="webcut zoom" style="--r:-4deg"><div class="bar"><i></i><i></i><i></i></div><div class="webshot"><img src="work/web/sites/ledgerly-full.jpg" alt=""></div></div>
+        <span class="cardtag">Ledgerly · Website concept</span>
+      </section>
+      <section class="sc ink" data-t="1600" data-label="Website · Sunwave" style="background:#ff2e88">
+        <div class="webcut zoom" style="--r:3deg"><div class="bar"><i></i><i></i><i></i></div><div class="webshot"><img src="work/web/sites/sunwave-full.jpg" alt=""></div></div>
+        <span class="cardtag">Sunwave · Website concept</span>
+      </section>
+      <section class="sc ink" data-t="1600" data-label="Website · Atlas Peaks" style="background:#1b3358">
+        <div class="webcut zoom" style="--r:-3deg"><div class="bar"><i></i><i></i><i></i></div><div class="webshot"><img src="work/web/sites/atlas-full.jpg" alt=""></div></div>
+        <span class="cardtag">Atlas Peaks · Website concept</span>
+      </section>
+      <section class="sc ink" data-t="1600" data-label="Website · Pulse" style="background:#ff3b30">
+        <div class="webcut zoom" style="--r:4deg"><div class="bar"><i></i><i></i><i></i></div><div class="webshot"><img src="work/web/sites/pulse-full.jpg" alt=""></div></div>
+        <span class="cardtag">Pulse · Website concept</span>
+      </section>
+      <section class="sc ink" data-t="1600" data-label="Website · Fernwood" style="background:#2a1810">
+        <div class="webcut zoom" style="--r:-3deg"><div class="bar"><i></i><i></i><i></i></div><div class="webshot"><img src="work/web/sites/fernwood-full.jpg" alt=""></div></div>
+        <span class="cardtag">Fernwood · Website concept</span>
+      </section>
+      <section class="sc ink" data-t="1700" data-label="Website · FORHU">
+        <div class="browse zoom" style="right:auto;top:auto;position:relative;width:66cqw"><div class="bar"><i></i><i></i><i></i></div><img class="pan" src="work/web/forhu-desktop.jpg" alt=""></div>
+        <span class="cardtag">FORHU · Website</span>
+      </section>
       <section class="sc amber" data-t="1400" data-label="Film · Right for the Wrong Reason">
         <span class="bgword cond">Story</span>
         <div class="card zoom" style="--r:3deg"><video src="video/clips/right-for-wrong-reason.mp4" muted playsinline loop preload="auto"></video></div>
@@ -597,10 +629,6 @@ canvas.still { display: block; width: 100%; height: 100%; }
           <div class="ph zoom" style="--d:.2s;--r:5deg"><img src="work/uiux/screens/collaboration-12.png" alt=""></div>
         </div>
         <span class="cardtag">Chumme · App UI/UX</span>
-      </section>
-      <section class="sc ink" data-t="1700" data-label="Website · FORHU">
-        <div class="browse zoom" style="right:auto;top:auto;position:relative;width:66cqw"><div class="bar"><i></i><i></i><i></i></div><img class="pan" src="work/web/forhu-desktop.jpg" alt=""></div>
-        <span class="cardtag">FORHU · Website</span>
       </section>
       <section class="sc amber" data-t="1300" data-label="Posters · Events">
         <span class="bgword cond">Posters</span>
