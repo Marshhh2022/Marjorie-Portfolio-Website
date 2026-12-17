@@ -593,9 +593,52 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 .cursor.big span { opacity: 1; }
 .cursor.text { width: 3px; height: 22px; margin: -11px 0 0 -1.5px; border-radius: 2px; }
 @media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor * { cursor: none !important; } }
+/* ---------- hello loader ---------- */
+.hello { position: fixed; inset: 0; z-index: 200; background: #0A0909; display: grid; place-items: center; transition: opacity .9s ease, visibility .9s; }
+.hello.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.hello .blob { position: absolute; width: min(70vw, 560px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(229,162,63,.55), rgba(74,29,60,.55) 55%, transparent 75%);
+  filter: blur(40px); animation: blob 4s ease-in-out infinite alternate; }
+@keyframes blob { from { transform: scale(.85) rotate(0deg) translate(-4%, 2%); } to { transform: scale(1.08) rotate(25deg) translate(4%, -3%); } }
+.hello p { position: relative; margin: 0; font-family: var(--body); font-weight: 400; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); letter-spacing: -.01em; color: var(--bone); }
+.hello p i { font-style: italic; font-weight: 300; }
+@media (prefers-reduced-motion: reduce) { .hello .blob { animation: none; } }
+
+/* ---------- spinning badge ---------- */
+.badge { position: fixed; z-index: 30; left: max(20px, env(safe-area-inset-left, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); width: 76px; height: 76px; color: var(--bone); text-decoration: none; transition: opacity .4s; }
+.badge.away { opacity: 0; pointer-events: none; }
+.badge svg { width: 100%; height: 100%; animation: spin 14s linear infinite; }
+.badge svg text { font-family: var(--body); font-size: 9.6px; letter-spacing: .14em; fill: currentColor; text-transform: uppercase; }
+.badge b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--body); font-weight: 500; font-size: 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .badge svg { animation: none; } }
+@media (max-width: 640px) { .badge { width: 60px; height: 60px; } }
+
+/* ---------- showreel, monopo-style: dark scenes, soft glow, light type ---------- */
+.reel { background: #0A0909; }
+.reel .sc, .reel .sc.amber, .reel .sc.cream, .reel .sc.paper, .reel .sc.plum, .reel .sc.ink {
+  background: radial-gradient(55% 65% at 28% 72%, rgba(229,162,63,.16), transparent 70%),
+              radial-gradient(50% 60% at 76% 28%, rgba(110,40,90,.38), transparent 72%), #0A0909 !important;
+  color: var(--bone) !important; }
+.reel .cond { font-family: var(--body); font-weight: 300; text-transform: none; letter-spacing: -.045em; line-height: 1; }
+.reel .im-line { font-size: 6.4cqw; gap: .28em; }
+.reel .im-line .w:first-child { font-style: italic; }
+.reel .pill { height: .9em; border-radius: .45em; }
+.reel .big-word .cond { font-size: 13cqw; }
+.reel .big-word small { font-weight: 400; letter-spacing: .2em; color: var(--mist); }
+.reel .intro-name { font-weight: 300; }
+.reel .bgword { opacity: .05; }
+.reel .blast { font-size: 13cqw; }
+.reel .cardtag { background: rgba(243,237,228,.08); color: var(--bone); backdrop-filter: blur(10px); font-weight: 500; text-transform: none; letter-spacing: .01em; font-size: max(11px, 1.05cqw); border: 1px solid rgba(243,237,228,.14); }
+.reel .card, .reel .flash, .reel .webcut, .reel .browse, .reel .ph { box-shadow: 0 3cqw 8cqw -2cqw rgba(0,0,0,.8), 0 0 0 1px rgba(243,237,228,.08); }
+.reel .endmark { font-family: var(--body); font-weight: 300; letter-spacing: -.05em; }
+.reel .endsub { font-family: var(--body); letter-spacing: .02em; text-transform: none; }
+.reel .wall::after { background: linear-gradient(#0A0909, transparent 10%, transparent 82%, #0A0909); }
 </style>
 </head>
 <body>
+<div class="hello" id="hello" aria-hidden="true"><div class="blob"></div><p>hello <i>marjorie</i></p></div>
+<a class="badge" id="badge" href="#contact" aria-label="Contact Marjorie" data-cursor="Hi!"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#bc">Marjorie Soposop · Design · Video · </textPath></text></svg><b>M.S.</b></a>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -627,7 +670,7 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
         <div class="intro-name"><span class="w" style="--d:.05s">Marjorie</span><br><span class="w" style="--d:.25s">Soposop</span></div>
       </section>
       <section class="sc cream on" data-t="1700" data-label="Intro" data-intro>
-        <div class="im-line cond"><span class="w" style="--d:.05s">I'm</span><span class="pill" style="--d:.25s"><img src="work/marjorie.webp" alt="Marjorie Soposop"></span><span class="w" style="--d:.45s">Marjorie.</span></div>
+        <div class="im-line cond"><span class="w" style="--d:.05s">hello,</span><span class="w" style="--d:.15s">I'm</span><span class="pill" style="--d:.25s"><img src="work/marjorie.webp" alt="Marjorie Soposop"></span><span class="w" style="--d:.45s">Marjorie.</span></div>
       </section>
       <section class="sc cream" data-t="1100" data-label="Intro" data-intro>
         <div class="big-word"><span class="cond zoom">Showreel</span><small class="fade" style="--d:.2s">2026</small></div>
@@ -1126,6 +1169,22 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
     photo && !photo.complete ? new Promise((r) => { photo.onload = photo.onerror = r; }) : null
   ]);
   Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { show(0); requestAnimationFrame(tick); });
+})();
+
+// Hello loader: fades into the liquid hero once the page has loaded (never longer than 3.5 s)
+(function () {
+  const el = document.getElementById('hello');
+  const go = () => { el.classList.add('gone'); setTimeout(() => el.remove(), 1000); };
+  const min = matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 1500, t0 = performance.now();
+  const done = () => setTimeout(go, Math.max(0, min - (performance.now() - t0)));
+  if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
+  setTimeout(go, 3500);
+})();
+// Spinning badge: shown over the hero, tucked away once you scroll past it
+(function () {
+  const badge = document.getElementById('badge'), hero = document.querySelector('.liquid');
+  if (!hero) return;
+  new IntersectionObserver((e) => badge.classList.toggle('away', !e[0].isIntersecting), { threshold: .25 }).observe(hero);
 })();
 
 // Liquid hero: a slow, warped amber-and-plum gradient with a glass orb, drawn in WebGL
