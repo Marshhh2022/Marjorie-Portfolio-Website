@@ -691,7 +691,6 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 </style>
 </head>
 <body>
-<div class="hello" id="hello" aria-hidden="true"><div class="blob"></div><p>hello</p></div>
 <a class="badge" id="badge" href="#contact" aria-label="Contact Marjorie" data-cursor="Hi!"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#bc">Marjorie Soposop · Design · Video · </textPath></text></svg><b>M.S.</b></a>
 
 <nav class="nav" aria-label="Main">
@@ -1229,15 +1228,6 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
   Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { show(0); requestAnimationFrame(tick); });
 })();
 
-// Hello loader: fades into the liquid hero once the page has loaded (never longer than 3.5 s)
-(function () {
-  const el = document.getElementById('hello');
-  const go = () => { el.classList.add('gone'); setTimeout(() => el.remove(), 1000); };
-  const min = matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 1500, t0 = performance.now();
-  const done = () => setTimeout(go, Math.max(0, min - (performance.now() - t0)));
-  if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
-  setTimeout(go, 3500);
-})();
 // Spinning badge: shown over the hero, tucked away once you scroll past it
 (function () {
   const badge = document.getElementById('badge'), hero = document.querySelector('.liquid');
