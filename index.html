@@ -636,6 +636,37 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 .reel .endmark { font-family: var(--body); font-weight: 300; letter-spacing: -.05em; }
 .reel .endsub { font-family: var(--body); letter-spacing: .02em; text-transform: none; }
 .reel .wall::after { background: linear-gradient(#0A0909, transparent 10%, transparent 82%, #0A0909); }
+/* ---------- monopo-style staggered work grids ---------- */
+.mhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: clamp(28px, 4vw, 56px); }
+.mhead p { margin: 0; color: var(--mist); max-width: 46ch; justify-self: end; }
+@media (max-width: 760px) { .mhead { grid-template-columns: 1fr; } .mhead p { justify-self: start; } }
+.mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 88px); row-gap: clamp(48px, 7vw, 120px); padding-bottom: clamp(120px, 16vw, 260px); }
+.mgrid .mtile:nth-child(even) { transform: translateY(clamp(120px, 16vw, 260px)); }
+.mtile { display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: inherit; min-width: 0; }
+.mmedia { display: block; position: relative; aspect-ratio: 6 / 5; overflow: hidden; background: var(--smoke); container-type: size; }
+.mmedia img { display: block; width: 100%; height: auto; filter: brightness(.72) saturate(.9); transition: transform 7s cubic-bezier(.45,0,.3,1), filter .6s ease; }
+.mtile:hover .mmedia img, .mtile:focus-visible .mmedia img { filter: none; transform: translateY(calc(-100% + 100cqh)); }
+.mtext { display: flex; flex-direction: column; gap: 4px; }
+.mtext strong { font-weight: 400; font-size: var(--step-1); color: var(--mist); transition: color .4s; letter-spacing: -.01em; }
+.mtext span { font-size: .85rem; color: rgba(243,237,228,.38); }
+.mtile:hover .mtext strong, .mtile:focus-visible .mtext strong { color: var(--bone); }
+@media (max-width: 640px) { .mgrid { grid-template-columns: 1fr; padding-bottom: 0; } .mgrid .mtile:nth-child(even) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mmedia img { transition: filter .6s ease; } .mtile:hover .mmedia img { transform: none; } }
+/* posters, monopo-style: three staggered columns, whole images, quiet captions */
+.feature { grid-template-columns: minmax(0, 1fr) !important; }
+.feature .fan { display: none; }
+.gallery-head { margin-bottom: 0 !important; }
+.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: clamp(18px, 3.5vw, 56px) !important; row-gap: clamp(40px, 6vw, 96px) !important; padding-bottom: clamp(90px, 12vw, 180px); align-items: start; }
+.gallery li.wide { grid-column: auto !important; }
+.gallery li:nth-child(3n+2) { transform: translateY(clamp(90px, 12vw, 180px)); }
+.gallery button, .gallery li.wide button { aspect-ratio: auto !important; background: transparent; border-radius: 0; }
+.gallery img { height: auto !important; object-fit: contain !important; filter: brightness(.8); transition: filter .5s ease, transform .8s cubic-bezier(.2,.75,.1,1) !important; }
+.gallery button:hover img { filter: none; transform: scale(1.02) !important; }
+.gallery .cap { padding-top: 14px; flex-direction: column; gap: 2px; font-size: .95rem; }
+.gallery .cap span:first-child { color: var(--mist); transition: color .4s; }
+.gallery li:hover .cap span:first-child { color: var(--bone); }
+.gallery .cap .label { color: rgba(243,237,228,.38); font-size: .8rem; }
+@media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; padding-bottom: 0; } .gallery li:nth-child(3n+2) { transform: none; } .gallery li:nth-child(even) { transform: translateY(60px); } }
 </style>
 </head>
 <body>
@@ -776,43 +807,56 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 <section class="work" id="work" aria-label="Selected work">
   <div class="wrap">
     <article class="sites" id="websites">
-      <div class="uiux-head">
-        <div>
-          <span class="label">Website design · 10 concepts</span>
-          <h3 class="title">Website <span class="sm it">design</span> Concepts</h3>
-        </div>
-        <div class="uiux-intro">
-          <p>Websites for ten different industries, each with its own type, color and illustration. They're working pages: switch the pricing, pick tickets, build a bouquet, book a dental visit, fill a basket or browse projects right here.</p>
-        </div>
+      <div class="mhead">
+        <span class="label sec-dot">Selected websites</span>
+        <p>Eleven websites, from FORHU's live site to ten concepts for different industries. Hover to scroll through a page; click to open the real, working site.</p>
       </div>
-      <div class="site-tabs" role="tablist" aria-label="Website concepts" id="site-tabs"></div>
-      <div class="browser site-live">
-        <div class="chrome"><i></i><i></i><i></i><span id="site-url"></span><a class="site-open label" id="site-open" target="_blank" rel="noopener">Open full screen ↗</a></div>
-        <div class="site-viewport" id="site-viewport"><iframe id="site-frame" title="Website concept" loading="lazy"></iframe></div>
+      <div class="mgrid">
+        <a class="mtile" href="https://www.forhu.ai/" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/forhu-desktop.jpg" alt="FORHU website, ai research company · live site" loading="lazy"></span>
+          <span class="mtext"><strong>FORHU — AI research company · live site</strong><span>Web design, UI, Content</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/ledgerly.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/ledgerly-full.jpg" alt="Ledgerly website, saas product site" loading="lazy"></span>
+          <span class="mtext"><strong>Ledgerly — SaaS product site</strong><span>Web design, UI, Pricing</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/sunwave.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/sunwave-full.jpg" alt="Sunwave website, music festival" loading="lazy"></span>
+          <span class="mtext"><strong>Sunwave — Music festival</strong><span>Web design, Illustration, Ticketing</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/atlas.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/atlas-full.jpg" alt="Atlas Peaks website, mountain lodge" loading="lazy"></span>
+          <span class="mtext"><strong>Atlas Peaks — Mountain lodge</strong><span>Web design, Illustration, Booking</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/pulse.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/pulse-full.jpg" alt="Pulse website, fitness studio" loading="lazy"></span>
+          <span class="mtext"><strong>Pulse — Fitness studio</strong><span>Web design, Timetable, Membership</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/fernwood.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/fernwood-full.jpg" alt="Fernwood website, coffee roasters" loading="lazy"></span>
+          <span class="mtext"><strong>Fernwood — Coffee roasters</strong><span>Web design, Illustration, Menu</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/petal.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/petal-full.jpg" alt="Petal & Stem website, florist" loading="lazy"></span>
+          <span class="mtext"><strong>Petal &amp; Stem — Florist</strong><span>Web design, Product builder</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/keystone.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/keystone-full.jpg" alt="Keystone website, real estate" loading="lazy"></span>
+          <span class="mtext"><strong>Keystone — Real estate</strong><span>Web design, Search, Calculator</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/clearview.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/clearview-full.jpg" alt="Clearview website, dental clinic" loading="lazy"></span>
+          <span class="mtext"><strong>Clearview — Dental clinic</strong><span>Web design, Booking flow</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/verde.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/verde-full.jpg" alt="Verde website, skincare shop" loading="lazy"></span>
+          <span class="mtext"><strong>Verde — Skincare shop</strong><span>E-commerce, Basket, UI</span></span>
+        </a>
+        <a class="mtile" href="work/web/sites/forma.html" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="mmedia"><img src="work/web/sites/forma-full.jpg" alt="Forma website, architecture studio" loading="lazy"></span>
+          <span class="mtext"><strong>Forma — Architecture studio</strong><span>Web design, Line drawing, Filters</span></span>
+        </a>
       </div>
-      <p class="label site-hint">Scroll and click inside the window. It's the real site.</p>
-    </article>
-
-    <article class="site" id="forhu">
-      <div class="uiux-head">
-        <div>
-          <span class="label">Website design · forhu.ai</span>
-          <h3 class="title">FORHU <span class="sm it">website</span></h3>
-        </div>
-        <div class="uiux-intro">
-          <p>The website for FORHU, a research company building SCL (Structured Cognitive Loop) for trustworthy, human-centered AI. A dark, editorial layout with orange highlights carries a philosophy section, an interactive brain explorer, a research library, news, and about and contact pages.</p>
-          <a class="live-link" href="https://www.forhu.ai/" target="_blank" rel="noopener">Visit the live site ↗</a>
-        </div>
-      </div>
-      <div class="site-stage">
-        <div class="browser">
-          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>https://www.forhu.ai</span></div>
-          <div class="site-scroll" tabindex="0" aria-label="Full FORHU homepage, scroll to explore">
-            <img src="work/web/forhu-desktop.jpg" alt="Full-length capture of the FORHU homepage: hero, philosophy, brain explorer, research publications, news, about and contact" width="1440" height="11055" loading="lazy">
-          </div>
-        </div>
-      </div>
-      <p class="label site-hint">Scroll inside the window to see the whole page</p>
     </article>
 
     <article class="feature">
@@ -1327,42 +1371,6 @@ document.querySelectorAll('canvas.liquid-bg').forEach((c) => liquid(c, false));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { vid.pause(); });
   dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1, true); if (e.key === 'ArrowRight') show(cur + 1, true); });
-})();
-
-// Website concepts: the real pages, shown at desktop width and scaled to fit the frame
-(function () {
-  const sites = [
-    ['ledgerly', 'Ledgerly', 'SaaS product site', '#00a862'],
-    ['sunwave', 'Sunwave', 'Music festival', '#ff2e88'],
-    ['atlas', 'Atlas Peaks', 'Mountain lodge', '#ff8a3d'],
-    ['pulse', 'Pulse', 'Fitness studio', '#ff3b30'],
-    ['fernwood', 'Fernwood', 'Coffee roasters', '#e8552d'],
-    ['petal', 'Petal & Stem', 'Florist', '#e2556f'],
-    ['keystone', 'Keystone', 'Real estate', '#2f6df6'],
-    ['clearview', 'Clearview', 'Dental clinic', '#0f766e'],
-    ['verde', 'Verde', 'Skincare shop', '#7d8c5a'],
-    ['forma', 'Forma', 'Architecture studio', '#d4362a']
-  ];
-  const tabs = document.getElementById('site-tabs'), vp = document.getElementById('site-viewport'), frame = document.getElementById('site-frame');
-  const url = document.getElementById('site-url'), open = document.getElementById('site-open');
-  const DESK = 1440;
-  tabs.innerHTML = sites.map(([k, n, kind, c], i) =>
-    `<button type="button" role="tab" class="site-tab" data-i="${i}" aria-selected="${!i}" style="--c:${c}"><i class="dot"></i><strong>${n}</strong><span class="kind">${kind}</span></button>`).join('');
-  const fit = () => {
-    const w = vp.clientWidth, h = vp.clientHeight;
-    // below tablet width, show the site's own mobile layout instead of shrinking the desktop one
-    const s = w < 700 ? 1 : w / DESK, fw = w < 700 ? w : DESK;
-    frame.style.width = fw + 'px'; frame.style.height = (h / s) + 'px'; frame.style.transform = `scale(${s})`;
-  };
-  const pick = (i) => {
-    const [k, n] = sites[i];
-    frame.src = `work/web/sites/${k}.html`; frame.title = `${n} website concept`;
-    url.textContent = `${n} · website concept`; open.href = `work/web/sites/${k}.html`;
-    tabs.querySelectorAll('.site-tab').forEach((b, j) => b.setAttribute('aria-selected', j === i));
-  };
-  tabs.addEventListener('click', (e) => { const b = e.target.closest('.site-tab'); if (b) pick(+b.dataset.i); });
-  new ResizeObserver(fit).observe(vp);
-  fit(); pick(0);
 })();
 
 // Chumme phone mockup: swipe through each flow's screens
