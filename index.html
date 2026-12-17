@@ -8,7 +8,7 @@
 <meta name="description" content="Marjorie Soposop — graphic designer: branding, social media, UI/UX and video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@300;400;500&family=DM+Mono:wght@400&family=Anton&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@300;400;500&family=DM+Mono:wght@400&family=Anton&family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 <style>
 /* Layout: cinematic dark film — a porthole hero, full-bleed painted "stills", mixed-scale Didone titles (small word over big word), tiny mono UI at the edges. */
 :root {
@@ -20,8 +20,8 @@
   --faint: rgba(243, 237, 228, .14);
   --amber: #E5AE52;
 
-  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, Menlo, monospace;
 
   --step-0: clamp(.92rem, .88rem + .2vw, 1.02rem);
@@ -550,6 +550,49 @@ canvas.still { display: block; width: 100%; height: 100%; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+/* ---------- monopo-style restyle: light sans, near-black, quiet labels ---------- */
+:root { --night: #0A0909; --night-2: #121010; --smoke: #1A1716; --plum: #4A1D3C; }
+body { font-family: var(--body); font-weight: 300; letter-spacing: -.005em; }
+h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !important; font-variation-settings: normal !important; letter-spacing: -.035em; }
+.title .sm { font-weight: 300; letter-spacing: -.01em; }
+.label { font-family: var(--body); font-size: .78rem; font-weight: 400; letter-spacing: .01em; text-transform: none; color: var(--mist); }
+.label::before { content: none; }
+.sec-dot { display: inline-flex; align-items: center; gap: 10px; }
+.sec-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--bone); }
+.nav { background: linear-gradient(rgba(10,9,9,.7), transparent); }
+.nav .mark { font-family: var(--body); font-weight: 500; font-size: 1.05rem; letter-spacing: -.01em; }
+.nav ul { gap: 26px; }
+.nav ul a, .nav .cta { font-family: var(--body); text-transform: none; letter-spacing: .01em; font-size: .9rem; }
+.nav .cta { border-color: rgba(243,237,228,.3); }
+.chip-btn, .site-tab, .films .cap, .copy-btn { font-family: var(--body); }
+.films .cap { font-weight: 400; }
+.site-tab strong, .reel-meta strong, .job h3, .services h3, .calendar h4, .about .copy p:first-child { font-family: var(--body); font-weight: 400; }
+.app-now strong { font-family: var(--body); font-weight: 300; }
+
+/* ---------- liquid hero ---------- */
+.liquid { position: relative; height: calc(100svh - 64px); min-height: 520px; overflow: hidden; background: #0A0909; display: grid; place-items: center; text-align: center; margin-top: -64px; }
+.liquid canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.liquid .fallback { position: absolute; inset: 0; background:
+  radial-gradient(60% 50% at 30% 60%, rgba(229,162,63,.55), transparent 70%),
+  radial-gradient(50% 50% at 70% 40%, rgba(74,29,60,.9), transparent 70%), #0A0909; }
+.liquid .copy { position: relative; z-index: 2; padding-inline: max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.liquid h2 { margin: 0; font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.04em; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.liquid h2 em { font-style: italic; }
+.liquid p { margin: 0; color: rgba(243,237,228,.8); font-size: var(--step-0); max-width: 36ch; }
+.liquid .scroll { position: absolute; z-index: 2; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: rgba(243,237,228,.7); text-decoration: none; font-size: .78rem; }
+.liquid .scroll i { width: 1px; height: 36px; background: linear-gradient(var(--bone), transparent); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .liquid .scroll i { animation: none; } }
+
+/* ---------- custom cursor (mouse only) ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 100; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--bone); pointer-events: none; display: grid; place-items: center;
+  transition: width .3s cubic-bezier(.2,.75,.1,1), height .3s cubic-bezier(.2,.75,.1,1), margin .3s cubic-bezier(.2,.75,.1,1), opacity .2s; mix-blend-mode: normal; opacity: 0; }
+.cursor span { font-family: var(--body); font-size: 13px; font-weight: 500; color: var(--night); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cursor.on { opacity: 1; }
+.cursor.big { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+.cursor.big span { opacity: 1; }
+.cursor.text { width: 3px; height: 22px; margin: -11px 0 0 -1.5px; border-radius: 2px; }
+@media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor * { cursor: none !important; } }
 </style>
 </head>
 <body>
@@ -566,7 +609,18 @@ canvas.still { display: block; width: 100%; height: 100%; }
   </div>
 </nav>
 
-<header class="hero" id="top">
+<section class="liquid" id="top" aria-label="Introduction">
+  <div class="fallback" aria-hidden="true"></div>
+  <canvas id="liquid" aria-hidden="true"></canvas>
+  <div class="copy">
+    <span class="label sec-dot">Marjorie Soposop</span>
+    <h2>Design that <em>moves.</em></h2>
+    <p>Graphic design, UI/UX, websites and video.</p>
+  </div>
+  <a class="scroll" href="#showreel" data-cursor="↓">Scroll<i aria-hidden="true"></i></a>
+</section>
+
+<header class="hero" id="showreel">
   <div class="wrap">
     <div class="reel" id="reel" role="region" aria-label="Showreel of Marjorie Soposop's work">
       <section class="sc cream" data-t="1500" data-label="Intro" data-intro>
@@ -1072,6 +1126,91 @@ canvas.still { display: block; width: 100%; height: 100%; }
     photo && !photo.complete ? new Promise((r) => { photo.onload = photo.onerror = r; }) : null
   ]);
   Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { show(0); requestAnimationFrame(tick); });
+})();
+
+// Liquid hero: a slow, warped amber-and-plum gradient with a glass orb, drawn in WebGL
+(function () {
+  const cv = document.getElementById('liquid');
+  const gl = cv && cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  if (!gl) { if (cv) cv.remove(); return; }
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+vec3 field(vec2 uv){
+ vec2 q=vec2(fbm(uv*1.3+t*.045),fbm(uv*1.3+vec2(5.2,1.3)-t*.038));
+ vec2 w=vec2(fbm(uv*1.5+3.2*q+vec2(1.7,9.2)+t*.03),fbm(uv*1.5+3.2*q+vec2(8.3,2.8)-t*.02));
+ float f=fbm(uv*1.4+3.6*w);
+ vec3 ink=vec3(.04,.035,.035),plum=vec3(.30,.10,.24),amb=vec3(.90,.62,.24),cream=vec3(1.,.9,.74);
+ vec3 c=mix(ink,plum,smoothstep(.28,.56,f));
+ c=mix(c,amb,smoothstep(.55,.74,f));
+ c=mix(c,cream,smoothstep(.76,.92,f)*.55);
+ return c*(.45+.75*length(w-.3));
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
+ vec2 mm=m*.06;
+ vec3 c=field(uv+mm);
+ vec2 o=vec2(.38,.05)+m*.05;float R=.46,d=length(uv-o);
+ if(d<R){float z=sqrt(1.-(d/R)*(d/R));vec2 rf=(uv-o)*(1.-z);c=mix(c,field(uv+mm-rf*1.6)*1.08,.92);}
+ c+=smoothstep(.01,0.,abs(d-R))*vec3(1.,.86,.62)*.28;
+ c+=smoothstep(.16,0.,length(uv-o-vec2(-.17,.21)))*.10;
+ c*=1.-.5*dot(uv*.75,uv*.75);
+ gl_FragColor=vec4(c,1.);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true, t0 = performance.now();
+  const size = () => { const s = Math.min(devicePixelRatio || 1, 1.5) * .6; cv.width = Math.round(cv.clientWidth * s); cv.height = Math.round(cv.clientHeight * s); gl.viewport(0, 0, cv.width, cv.height); };
+  const frame = (now) => {
+    mx += (tx - mx) * .04; my += (ty - my) * .04;
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, still ? 12 : (now - t0) / 1000 + 12); gl.uniform2f(uM, mx, my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!still && visible) requestAnimationFrame(frame);
+  };
+  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = .5 - e.clientY / innerHeight; });
+  new ResizeObserver(() => { size(); if (still || !visible) frame(performance.now()); }).observe(cv);
+  new IntersectionObserver((e) => { const v = e[0].isIntersecting; if (v && !visible && !still) { visible = true; requestAnimationFrame(frame); } visible = v; }).observe(cv);
+  size(); requestAnimationFrame(frame);
+  cv.previousElementSibling && cv.previousElementSibling.classList.contains('fallback') && cv.previousElementSibling.remove();
+})();
+
+// Custom cursor: a dot that grows into a labelled circle over links and work (mouse only)
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<span></span>'; document.body.appendChild(c);
+  const label = c.firstChild; document.documentElement.classList.add('has-cursor');
+  let x = -100, y = -100, cx = -100, cy = -100;
+  const big = (el) => {
+    if (el.dataset.cursor) return el.dataset.cursor;
+    if (el.matches('.films button')) return 'Play';
+    if (el.matches('.gallery button, .site-tab, .app-strip button')) return 'View';
+    return '↗';
+  };
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; c.classList.add('on'); });
+  document.addEventListener('pointerleave', () => c.classList.remove('on'));
+  addEventListener('blur', () => c.classList.remove('on'));
+  document.addEventListener('pointerover', (e) => {
+    c.classList.toggle('on', e.target.tagName !== 'IFRAME');
+    const field = e.target.closest('input, textarea, select');
+    const hit = !field && e.target.closest('a, button, [data-cursor]');
+    c.classList.toggle('text', !!field);
+    c.classList.toggle('big', !!hit);
+    if (hit) label.textContent = big(hit);
+  });
+  const loop = () => { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+  loop();
 })();
 
 // FORHU short-form films: poster grid + player
