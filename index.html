@@ -79,7 +79,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
 /* ---------- Hero: showreel ---------- */
 .hero .wrap { padding-block: clamp(12px, 2vw, 24px) clamp(40px, 6vw, 72px); display: flex; flex-direction: column; gap: clamp(18px, 2.5vw, 28px); }
 .reel {
-  --amber-flat: #E5A23F; --paper-flat: #F1ECE4; --ink-flat: #121110;
+  --amber-flat: #CFC6B8; --paper-flat: #F1ECE4; --ink-flat: #121110;
   position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; border-radius: 10px; overflow: hidden;
   background: var(--ink-flat); container-type: inline-size; isolation: isolate;
   font-family: var(--body); color: var(--bone);
@@ -193,7 +193,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) { .reel .sc.on, .reel .sc.on * { animation: none !important; } .reel .sc.on .w, .reel .sc.on .pop, .reel .sc.on .rise, .reel .sc.on .slide, .reel .sc.on .fade { opacity: 1; } .chip-img { width: var(--cw, 2.4em) !important; } }
 
 /* fast reel: intro + playing video cards */
-.reel { --plum-flat: #4A1D3C; }
+.reel { --plum-flat: #2A2724; }
 .sc.plum { background: var(--plum-flat); color: var(--bone); }
 .sc.cream { background: #FBF6EC; color: var(--ink-flat); }
 .cond { font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .9; }
@@ -551,7 +551,7 @@ canvas.still { display: block; width: 100%; height: 100%; }
   html { scroll-behavior: auto; }
 }
 /* ---------- monopo-style restyle: light sans, near-black, quiet labels ---------- */
-:root { --night: #0A0909; --night-2: #121010; --smoke: #1A1716; --plum: #4A1D3C; }
+:root { --night: #0B0A0A; --night-2: #131211; --smoke: #1C1A18; --plum: #2A2724; --amber: #D8CFC2; }
 body { font-family: var(--body); font-weight: 300; letter-spacing: -.005em; }
 h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !important; font-variation-settings: normal !important; letter-spacing: -.035em; }
 .title .sm { font-weight: 300; letter-spacing: -.01em; }
@@ -571,10 +571,12 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 
 /* ---------- liquid hero ---------- */
 .liquid { position: relative; height: calc(100svh - 64px); min-height: 520px; overflow: hidden; background: #0A0909; display: grid; place-items: center; text-align: center; margin-top: -64px; }
+.liquid-bg { display: block; width: 100%; height: 100%; background: #0B0A0A; }
+.still-band canvas { position: absolute; inset: 0; }
 .liquid canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .liquid .fallback { position: absolute; inset: 0; background:
-  radial-gradient(60% 50% at 30% 60%, rgba(229,162,63,.55), transparent 70%),
-  radial-gradient(50% 50% at 70% 40%, rgba(74,29,60,.9), transparent 70%), #0A0909; }
+  radial-gradient(60% 50% at 30% 60%, rgba(216,207,194,.28), transparent 70%),
+  radial-gradient(50% 50% at 70% 40%, rgba(90,84,78,.6), transparent 70%), #0B0A0A; }
 .liquid .copy { position: relative; z-index: 2; padding-inline: max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .liquid h2 { margin: 0; font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.04em; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
 .liquid h2 em { font-style: italic; }
@@ -597,7 +599,7 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 .hello { position: fixed; inset: 0; z-index: 200; background: #0A0909; display: grid; place-items: center; transition: opacity .9s ease, visibility .9s; }
 .hello.gone { opacity: 0; visibility: hidden; pointer-events: none; }
 .hello .blob { position: absolute; width: min(70vw, 560px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(229,162,63,.55), rgba(74,29,60,.55) 55%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(216,207,194,.42), rgba(90,84,78,.5) 55%, transparent 75%);
   filter: blur(40px); animation: blob 4s ease-in-out infinite alternate; }
 @keyframes blob { from { transform: scale(.85) rotate(0deg) translate(-4%, 2%); } to { transform: scale(1.08) rotate(25deg) translate(4%, -3%); } }
 .hello p { position: relative; margin: 0; font-family: var(--body); font-weight: 400; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); letter-spacing: -.01em; color: var(--bone); }
@@ -617,8 +619,8 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 /* ---------- showreel, monopo-style: dark scenes, soft glow, light type ---------- */
 .reel { background: #0A0909; }
 .reel .sc, .reel .sc.amber, .reel .sc.cream, .reel .sc.paper, .reel .sc.plum, .reel .sc.ink {
-  background: radial-gradient(55% 65% at 28% 72%, rgba(229,162,63,.16), transparent 70%),
-              radial-gradient(50% 60% at 76% 28%, rgba(110,40,90,.38), transparent 72%), #0A0909 !important;
+  background: radial-gradient(55% 65% at 28% 72%, rgba(216,207,194,.10), transparent 70%),
+              radial-gradient(50% 60% at 76% 28%, rgba(120,112,104,.22), transparent 72%), #0B0A0A !important;
   color: var(--bone) !important; }
 .reel .cond { font-family: var(--body); font-weight: 300; text-transform: none; letter-spacing: -.045em; line-height: 1; }
 .reel .im-line { font-size: 6.4cqw; gap: .28em; }
@@ -759,7 +761,7 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 </header>
 
 <section class="still-band" aria-label="Introduction">
-  <canvas class="still" data-scene="field" aria-hidden="true"></canvas>
+  <canvas class="liquid-bg" aria-hidden="true"></canvas>
   <div class="over">
     <div class="wrap">
       <h2 class="title">Make <span class="sm it">the</span><br>Mark</h2>
@@ -977,7 +979,7 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="mini"><canvas class="still" data-scene="dusk" aria-hidden="true"></canvas></div>
+    <div class="mini"><canvas class="liquid-bg" aria-hidden="true"></canvas></div>
     <h2 class="title"><span class="sm">let's</span> Work <span class="sm it">together</span></h2>
     <div class="contact-row">
       <div>
@@ -1188,12 +1190,12 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 })();
 
 // Liquid hero: a slow, warped amber-and-plum gradient with a glass orb, drawn in WebGL
-(function () {
-  const cv = document.getElementById('liquid');
+function liquid(cv, orb) {
   const gl = cv && cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
-  if (!gl) { if (cv) cv.remove(); return; }
+  if (!gl) return;
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `precision highp float;
+#define ORB ${orb ? '.46' : '0.'}
 uniform vec2 r;uniform float t;uniform vec2 m;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -1202,7 +1204,7 @@ vec3 field(vec2 uv){
  vec2 q=vec2(fbm(uv*1.3+t*.045),fbm(uv*1.3+vec2(5.2,1.3)-t*.038));
  vec2 w=vec2(fbm(uv*1.5+3.2*q+vec2(1.7,9.2)+t*.03),fbm(uv*1.5+3.2*q+vec2(8.3,2.8)-t*.02));
  float f=fbm(uv*1.4+3.6*w);
- vec3 ink=vec3(.04,.035,.035),plum=vec3(.30,.10,.24),amb=vec3(.90,.62,.24),cream=vec3(1.,.9,.74);
+ vec3 ink=vec3(.04,.038,.035),plum=vec3(.17,.155,.145),amb=vec3(.46,.425,.39),cream=vec3(.94,.9,.83);
  vec3 c=mix(ink,plum,smoothstep(.28,.56,f));
  c=mix(c,amb,smoothstep(.55,.74,f));
  c=mix(c,cream,smoothstep(.76,.92,f)*.55);
@@ -1212,17 +1214,17 @@ void main(){
  vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
  vec2 mm=m*.06;
  vec3 c=field(uv+mm);
- vec2 o=vec2(.38,.05)+m*.05;float R=.46,d=length(uv-o);
+ vec2 o=vec2(.38,.05)+m*.05;float R=ORB,d=length(uv-o);
  if(d<R){float z=sqrt(1.-(d/R)*(d/R));vec2 rf=(uv-o)*(1.-z);c=mix(c,field(uv+mm-rf*1.6)*1.08,.92);}
- c+=smoothstep(.01,0.,abs(d-R))*vec3(1.,.86,.62)*.28;
- c+=smoothstep(.16,0.,length(uv-o-vec2(-.17,.21)))*.10;
+ if(R>0.)c+=smoothstep(.01,0.,abs(d-R))*vec3(.95,.92,.86)*.26;
+ if(R>0.)c+=smoothstep(.16,0.,length(uv-o-vec2(-.17,.21)))*.10;
  c*=1.-.5*dot(uv*.75,uv*.75);
  gl_FragColor=vec4(c,1.);
 }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
   gl.useProgram(pr);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -1242,7 +1244,9 @@ void main(){
   new IntersectionObserver((e) => { const v = e[0].isIntersecting; if (v && !visible && !still) { visible = true; requestAnimationFrame(frame); } visible = v; }).observe(cv);
   size(); requestAnimationFrame(frame);
   cv.previousElementSibling && cv.previousElementSibling.classList.contains('fallback') && cv.previousElementSibling.remove();
-})();
+}
+liquid(document.getElementById('liquid'), true);
+document.querySelectorAll('canvas.liquid-bg').forEach((c) => liquid(c, false));
 
 // Custom cursor: a dot that grows into a labelled circle over links and work (mouse only)
 (function () {
