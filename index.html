@@ -668,6 +668,23 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 .gallery li:hover .cap span:first-child { color: var(--bone); }
 .gallery .cap .label { color: rgba(243,237,228,.38); font-size: .8rem; }
 @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; padding-bottom: 0; } .gallery li:nth-child(3n+2) { transform: none; } .gallery li:nth-child(even) { transform: translateY(60px); } }
+/* ---------- hero + showreel: the reel plays faded behind the headline and takes over as you scroll ---------- */
+.liquid { --p: 0; display: block; place-items: normal; height: 230svh; min-height: 0; overflow: visible; background: #0B0A0A; }
+.liquid .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; text-align: center; }
+.liquid .reel { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100% !important; max-height: none; border-radius: 0;
+  opacity: calc(.3 + .7 * min(1, var(--p) * 1.7)); }
+.liquid .scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(50% 42% at 50% 52%, rgba(11,10,10,.72), rgba(11,10,10,.25) 70%, transparent);
+  opacity: calc(1 - var(--p) * 2.2); }
+.liquid .copy { z-index: 3; opacity: calc(1 - var(--p) * 2.6); transform: translateY(calc(var(--p) * -140px)); }
+.liquid.revealed .copy { pointer-events: none; }
+.liquid .scroll { z-index: 3; opacity: calc(1 - var(--p) * 4); }
+.play-reel { margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px 0 14px; border-radius: 999px;
+  border: 1px solid rgba(243,237,228,.35); background: rgba(11,10,10,.35); backdrop-filter: blur(8px); color: var(--bone); font: 500 .9rem var(--body); cursor: pointer; transition: background .3s, color .3s; }
+.play-reel i { width: 22px; height: 22px; border-radius: 50%; background: var(--bone); position: relative; }
+.play-reel i::after { content: ""; position: absolute; left: 8px; top: 6px; border-left: 8px solid var(--night); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.play-reel:hover { background: var(--bone); color: var(--night); }
+.play-reel:hover i { background: var(--night); } .play-reel:hover i::after { border-left-color: var(--bone); }
 </style>
 </head>
 <body>
@@ -686,19 +703,10 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
   </div>
 </nav>
 
-<section class="liquid" id="top" aria-label="Introduction">
+<section class="liquid" id="top" aria-label="Introduction and showreel">
+  <div class="stage">
   <div class="fallback" aria-hidden="true"></div>
   <canvas id="liquid" aria-hidden="true"></canvas>
-  <div class="copy">
-    <span class="label sec-dot">Marjorie Soposop</span>
-    <h2>Design that <em>moves.</em></h2>
-    <p>Graphic design, UI/UX, websites and video.</p>
-  </div>
-  <a class="scroll" href="#showreel" data-cursor="↓">Scroll<i aria-hidden="true"></i></a>
-</section>
-
-<header class="hero" id="showreel">
-  <div class="wrap">
     <div class="reel" id="reel" role="region" aria-label="Showreel of Marjorie Soposop's work">
       <section class="sc cream" data-t="1500" data-label="Intro" data-intro>
         <div class="intro-name"><span class="w" style="--d:.05s">Marjorie</span><br><span class="w" style="--d:.25s">Soposop</span></div>
@@ -788,9 +796,17 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
       </section>
 
     </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="copy">
+    <span class="label sec-dot">Marjorie Soposop</span>
     <h1 class="sr-only">Marjorie Soposop — Graphic Designer, UI/UX and Video</h1>
+    <h2>Design that <em>moves.</em></h2>
+    <p>Graphic design, UI/UX, websites and video.</p>
+    <button type="button" class="play-reel" id="play-reel"><i aria-hidden="true"></i>Play showreel</button>
   </div>
-</header>
+  <span class="scroll" aria-hidden="true">Scroll<i></i></span>
+  </div>
+</section>
 
 <section class="still-band" aria-label="Introduction">
   <canvas class="liquid-bg" aria-hidden="true"></canvas>
@@ -1231,7 +1247,25 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 (function () {
   const badge = document.getElementById('badge'), hero = document.querySelector('.liquid');
   if (!hero) return;
-  new IntersectionObserver((e) => badge.classList.toggle('away', !e[0].isIntersecting), { threshold: .25 }).observe(hero);
+  new IntersectionObserver((e) => { if (!e[0].isIntersecting) badge.classList.add('away'); }, { threshold: .25 }).observe(hero);
+})();
+
+// Hero scroll: the headline fades and the showreel rises to full as you scroll through the hero
+(function () {
+  const hero = document.querySelector('.liquid');
+  if (!hero) return;
+  const span = () => Math.max(1, hero.offsetHeight - innerHeight);
+  const upd = () => {
+    const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span()));
+    hero.style.setProperty('--p', p.toFixed(3));
+    hero.classList.toggle('revealed', p > .4);
+    const badge = document.getElementById('badge'); if (badge) badge.classList.toggle('away', p > .25);
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  document.getElementById('play-reel').addEventListener('click', () => {
+    const top = scrollY + hero.getBoundingClientRect().top + span();
+    scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 })();
 
 // Liquid hero: a slow, warped amber-and-plum gradient with a glass orb, drawn in WebGL
