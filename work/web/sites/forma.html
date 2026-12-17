@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma architecture studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--ink:#121212;--soft:#5d5d58;--red:#d4362a;--line:#cfcdc5;--paper:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,sans-serif;font-weight:800;line-height:.95;margin:0 0 .4em;letter-spacing:-.03em}
+h1{font-size:clamp(56px,10vw,150px)}h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px;letter-spacing:-.01em;font-weight:700}
+p{margin:0 0 1em;max-width:58ch}a{color:inherit}svg{display:block;max-width:100%}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ink)}
+nav{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:1400px;margin:0 auto}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:24px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;background:var(--red)}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:65px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--ink)}nav ul.open{display:flex}}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.hero h1 span{color:var(--red)}
+@media(max-width:800px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--paper);border:1px solid var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.facts div{padding:22px 18px;border-right:1px solid var(--ink)}.facts div:last-child{border-right:0}
+.facts b{display:block;font-family:Syne,sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%;margin:10px 0 28px}
+.tabs button{min-height:46px;padding:0 18px;border:0;border-right:1px solid var(--ink);background:transparent;color:inherit;font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:28px}
+.proj{display:flex;flex-direction:column;gap:12px}
+.proj .pic{background:var(--paper);border:1px solid var(--ink);aspect-ratio:4/3}
+.proj .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.studio{background:var(--ink);color:var(--bg)}
+.studio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.studio .mono{color:#a9a9a3}
+@media(max-width:800px){.studio .wrap{grid-template-columns:minmax(0,1fr)}}
+.proc{list-style:none;padding:0;margin:0}
+.proc li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid #ffffff33}
+.proc b{font-family:Syne,sans-serif;font-weight:800;color:var(--red);font-size:20px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+#sent{display:none;padding:14px;border:1px solid var(--ink);background:var(--paper)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>FORMA</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#work">Work</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li></ul>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div class="top">
+   <h1>Buildings that <span>breathe</span>.</h1>
+   <div><p>Forma is an architecture and interiors studio designing homes, schools and public spaces around light, air and the people who use them.</p><p class="note">Design sample for a fictional studio.</p></div>
+  </div>
+  <svg class="plan" viewBox="0 0 1200 460" role="img" aria-label="Line drawing of a low building with a sawtooth roof, trees and people">
+   <rect width="1200" height="460" fill="#fff"/>
+   <g stroke="#e4e2da" stroke-width="1"><path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200M0 420H1200"/><path d="M100 0V460M200 0V460M300 0V460M400 0V460M500 0V460M600 0V460M700 0V460M800 0V460M900 0V460M1000 0V460M1100 0V460"/></g>
+   <path d="M60 380H1140" stroke="#121212" stroke-width="3"/>
+   <g fill="none" stroke="#121212" stroke-width="3" stroke-linejoin="round">
+    <path d="M240 380V220L360 140V220L480 140V220L600 140V220L720 140V220L840 140V380"/>
+    <path d="M240 220H840"/>
+    <path d="M280 380V280H380V380M420 260H560V330H420Z M600 260H800V380"/>
+    <path d="M640 260V380M680 260V380M720 260V380M760 260V380"/>
+   </g>
+   <g fill="#d4362a"><path d="M360 140V220L480 140Z" opacity=".9"/></g>
+   <g fill="none" stroke="#121212" stroke-width="2"><circle cx="140" cy="300" r="46"/><path d="M140 346V380"/><circle cx="960" cy="290" r="56"/><path d="M960 346V380"/><circle cx="1060" cy="320" r="34"/><path d="M1060 354V380"/></g>
+   <g fill="#121212"><circle cx="460" cy="350" r="7"/><path d="M455 358h10l3 22h-16Z"/><circle cx="900" cy="350" r="7"/><path d="M895 358h10l3 22h-16Z"/></g>
+   <g font-family="IBM Plex Mono,monospace" font-size="14" fill="#5d5d58"><text x="240" y="420">SECTION A–A</text><text x="1000" y="420">1:200</text></g>
+  </svg>
+ </div>
+</section>
+<div class="facts"><div><b>18</b><span class="mono">Years</span></div><div><b>140+</b><span class="mono">Projects built</span></div><div><b>26</b><span class="mono">People</span></div><div><b>9</b><span class="mono">Design awards</span></div></div>
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>Selected work</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="projects" id="projects"></div>
+ </div>
+</section>
+<section class="studio band" id="studio">
+ <div class="wrap">
+  <div><h2>How we work</h2><p>Every project starts on site, with a sketch and a conversation. We keep teams small so the architect you meet is the one who draws your building.</p></div>
+  <ol class="proc"><li><b>01</b><div><h3>Listen</h3><p>Site visit, brief and budget, in plain language.</p></div></li><li><b>02</b><div><h3>Sketch</h3><p>Three early options, drawn by hand and in 3D.</p></div></li><li><b>03</b><div><h3>Detail</h3><p>Materials, light studies and costed drawings.</p></div></li><li><b>04</b><div><h3>Build</h3><p>We stay on site until the keys are handed over.</p></div></li></ol>
+ </div>
+</section>
+<section class="band" id="contact">
+ <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:40px">
+  <div><h2>Start a project</h2><p>Studio 4, 19 Canal Works, East Quay<br>Phone: (555) 019-2240</p></div>
+  <form id="form">
+   <label>Name<input required autocomplete="name"></label>
+   <label>Project type<select><option>New home</option><option>Extension</option><option>Interior</option><option>Public or commercial</option></select></label>
+   <label>Tell us about it<textarea rows="3" required></textarea></label>
+   <button class="btn" type="submit">Send enquiry →</button>
+   <div id="sent" role="status">Thanks! This is a design sample, so nothing was sent.</div>
+  </form>
+ </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Forma Studio</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div></footer>
+<script>
+{
+const P=[
+ ['Hollow House','Residential','2025','Single-family home around a courtyard',0],['Riverside Library','Cultural','2024','Public library with a reading terrace',1],
+ ['Mill Loft','Interiors','2025','Warehouse turned into a family apartment',2],['Northfield School','Cultural','2023','Primary school with daylit classrooms',3],
+ ['Cedar Row','Residential','2024','Six timber townhouses',4],['Studio Kiln','Interiors','2023','Ceramics workshop and gallery',5]];
+const draw=[
+ '<path d="M60 230V120h120v-40h100v40h60v110Z M140 230v-60h60v60 M220 140h40v40h-40Z"/>',
+ '<path d="M40 230V110l140-50 140 50v120Z M80 230v-80h200v80 M40 110h280 M120 150v80M160 150v80M200 150v80M240 150v80"/>',
+ '<path d="M50 230V70h260v160Z M50 150h260 M110 70v160 M230 70v80 M150 190h60v40h-60Z"/>',
+ '<path d="M30 230V140l60-40v40l60-40v40l60-40v40l60-40v130Z M70 230v-50h40v50 M170 180h80v30h-80Z"/>',
+ '<path d="M40 230V120l40-30 40 30v110 M120 230V120l40-30 40 30v110 M200 230V120l40-30 40 30v110 M80 230v-40 M160 230v-40 M240 230v-40"/>',
+ '<path d="M60 230V130h240v100Z M120 130V80h40v50 M80 170h60v40H80Z M180 170h100v60"/>'];
+const pic=i=>`<svg viewBox="0 0 360 270" aria-hidden="true"><rect width="360" height="270" fill="#fff"/><g stroke="#ecebe4"><path d="M0 45H360M0 90H360M0 135H360M0 180H360M0 225H360M60 0V270M120 0V270M180 0V270M240 0V270M300 0V270"/></g><path d="M20 230H340" stroke="#121212" stroke-width="2"/><g fill="none" stroke="#121212" stroke-width="2.5" stroke-linejoin="round">${draw[i]}</g><rect x="300" y="20" width="40" height="12" fill="#d4362a"/></svg>`;
+const cats=['All','Residential','Cultural','Interiors'];let cat='All';
+function show(){document.getElementById('tabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+ document.getElementById('projects').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map(([n,c,y,d,i])=>`<article class="proj"><div class="pic">${pic(i)}</div><div class="row"><h3>${n}</h3><span class="mono">${y}</span></div><span class="mono">${c}</span><p style="margin:0">${d}</p></article>`).join('')}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;show()}});show();
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+const btn=document.getElementById('menuBtn'),nl=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',nl.classList.toggle('open'))});
+nl.addEventListener('click',e=>{if(e.target.tagName==='A')nl.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

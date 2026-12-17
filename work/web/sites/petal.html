@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal &amp; Stem florist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8f6;--ink:#1f2f27;--soft:#5f6b64;--green:#1f4d3a;--blush:#f7e1e3;--rose:#e2556f;--line:#ecd6d4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0 0 .4em}
+h1{font-size:clamp(48px,7vw,92px)}h2{font-size:clamp(36px,4.6vw,58px)}h3{font-size:26px}
+h1 em,h2 em{color:var(--rose)}
+p{margin:0 0 1em;max-width:60ch}a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.rose{background:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:16px;min-height:66px;padding-inline:max(5vw,16px);max-width:1300px;margin:0 auto}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;text-decoration:none;margin-right:auto;display:flex;gap:8px;align-items:center}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;color:var(--soft)}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}nav .btn{display:none}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p{font-size:19px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.strip{background:var(--green);color:#f6efe9;padding-block:18px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-weight:500}
+.builder{background:var(--blush)}
+.builder .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.builder .wrap{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;min-width:96px;text-align:center;font-weight:500}
+.opts small{color:var(--soft);font-weight:400}
+.opts input:checked+span{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.opts input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.dot{width:22px;height:22px;border-radius:50%}
+.order{background:#fff;border-radius:20px;padding:28px;position:sticky;top:90px}
+.order .tot{font-family:"Cormorant Garamond",serif;font-size:52px;line-height:1;margin:6px 0 14px}
+.order ul{list-style:none;padding:0;margin:0 0 18px;color:var(--soft)}
+.order li{padding:6px 0;border-bottom:1px solid var(--line)}
+input[type=date],textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:inherit;width:100%}
+#sent{display:none;margin-top:12px;color:var(--green);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:24px;margin-top:28px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.card div{padding:18px 20px}
+.card b{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600}
+.quote{text-align:center}
+.quote blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.6vw,44px);line-height:1.2;margin:0 auto 14px;max-width:24ch}
+footer{background:var(--green);color:#e9dfd8;padding:30px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="9" r="6" fill="#e2556f"/><path d="M13 15v10M13 20c-4 0-6-3-6-5 3 0 6 2 6 5" stroke="#1f4d3a" stroke-width="2" fill="none"/></svg>Petal &amp; Stem</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#build">Build a bouquet</a></li><li><a href="#ready">Ready-made</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn rose" href="#build">Send flowers</a>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Flowers picked <em>this morning</em>, at your door today</h1>
+   <p>Seasonal bouquets wrapped by hand in our studio and delivered across the city by bike, same day if you order before 2 pm.</p>
+   <div class="acts"><a class="btn" href="#build">Build your bouquet</a><a class="btn rose" href="#ready">Shop ready-made</a></div>
+   <p class="note" style="margin-top:24px">Design sample for a fictional florist.</p>
+  </div>
+  <svg viewBox="0 0 480 480" role="img" aria-label="A hand-tied bouquet of pink and white flowers wrapped in paper">
+   <circle cx="240" cy="230" r="210" fill="#f7e1e3"/>
+   <g stroke="#1f4d3a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M240 420 L200 220 M240 420 L240 200 M240 420 L290 220 M240 420 L160 260 M240 420 L320 270"/></g>
+   <g fill="#3f7a5a"><ellipse cx="170" cy="300" rx="34" ry="14" transform="rotate(-40 170 300)"/><ellipse cx="310" cy="300" rx="34" ry="14" transform="rotate(40 310 300)"/><ellipse cx="205" cy="330" rx="26" ry="10" transform="rotate(-60 205 330)"/></g>
+   <g><circle cx="200" cy="200" r="46" fill="#e2556f"/><circle cx="200" cy="200" r="28" fill="#c93d58"/><circle cx="200" cy="200" r="12" fill="#a72d46"/></g>
+   <g><circle cx="292" cy="196" r="40" fill="#fff"/><circle cx="292" cy="196" r="22" fill="#f7e1e3"/><circle cx="292" cy="196" r="9" fill="#e9b949"/></g>
+   <g><circle cx="244" cy="150" r="36" fill="#f2a7b5"/><circle cx="244" cy="150" r="18" fill="#e2556f"/></g>
+   <g><circle cx="152" cy="252" r="30" fill="#fbd2d9"/><circle cx="152" cy="252" r="12" fill="#f2a7b5"/></g>
+   <g><circle cx="326" cy="262" r="32" fill="#e2556f"/><circle cx="326" cy="262" r="14" fill="#fbd2d9"/></g>
+   <path d="M170 330 L240 440 L310 330 L280 380 L240 360 L200 380Z" fill="#efe3d3"/>
+   <path d="M170 330 L240 440 L240 360 L200 380Z" fill="#e2d2bd"/>
+   <path d="M215 395 h50" stroke="#e2556f" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+ </div>
+</section>
+<div class="strip"><div class="wrap"><span>Same-day delivery before 2 pm</span><span>Wrapped in recycled paper</span><span>Grown by local farms</span></div></div>
+<section class="builder band" id="build">
+ <div class="wrap">
+  <form id="bq">
+   <h2>Build your <em>bouquet</em></h2>
+   <fieldset><legend>Size</legend><div class="opts" id="sizes"></div></fieldset>
+   <fieldset><legend>Main flower</legend><div class="opts" id="flowers"></div></fieldset>
+   <fieldset><legend>Extras</legend><div class="opts" id="extras"></div></fieldset>
+   <fieldset><legend>Delivery date</legend><input type="date" id="date" required aria-label="Delivery date"></fieldset>
+   <fieldset><legend>Card message</legend><textarea id="msg" rows="2" maxlength="140" placeholder="Happy birthday, love you!" aria-label="Card message"></textarea></fieldset>
+  </form>
+  <aside class="order" aria-live="polite">
+   <h3>Your bouquet</h3>
+   <div class="tot" id="tot">$0</div>
+   <ul id="lines"></ul>
+   <button class="btn" form="bq" type="submit" style="width:100%">Add to basket</button>
+   <p id="sent" role="status">Added! This is a design sample, so nothing was ordered.</p>
+  </aside>
+ </div>
+</section>
+<section class="band" id="ready"><div class="wrap"><h2>Ready-made favorites</h2><p>Wrapped every morning, while they last.</p><div class="cards" id="cards"></div></div></section>
+<section class="quote band" style="background:#fff"><div class="wrap"><blockquote>“The prettiest bouquet I've ever been sent, and it lasted two weeks.”</blockquote><p class="note" style="margin-inline:auto">Example review for a design sample</p></div></section>
+<section class="band" id="visit"><div class="wrap"><h2>Visit the studio</h2><p>22 Linden Row, Old Town · Open Tuesday to Sunday, 8:00 – 18:00<br>Phone: (555) 013-5521</p></div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Petal &amp; Stem</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div></footer>
+<script>
+{
+const sizes=[['Petite','8 stems',35],['Classic','15 stems',55],['Grand','25 stems',85]];
+const flowers=[['Garden roses','#e2556f',0],['Peonies','#f2a7b5',12],['Ranunculus','#f6b26b',6],['White tulips','#ffffff',0]];
+const extras=[['Eucalyptus',6],['Vase',18],['Chocolates',12]];
+const radio=(name,items,fn)=>items.map((x,i)=>`<label><input type="radio" name="${name}" value="${i}" ${i===1&&name==='size'||i===0&&name==='fl'?'checked':''}><span>${fn(x)}</span></label>`).join('');
+document.getElementById('sizes').innerHTML=radio('size',sizes,([n,d,p])=>`${n}<small>${d} · $${p}</small>`);
+document.getElementById('flowers').innerHTML=radio('fl',flowers,([n,c,p])=>`<i class="dot" style="background:${c};box-shadow:inset 0 0 0 1px #0002"></i>${n}<small>${p?'+$'+p:'included'}</small>`);
+document.getElementById('extras').innerHTML=extras.map(([n,p],i)=>`<label><input type="checkbox" name="ex" value="${i}"><span>${n}<small>+$${p}</small></span></label>`).join('');
+const date=document.getElementById('date'),pad=n=>String(n).padStart(2,'0'),d=new Date(),iso=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
+date.min=iso(d);date.value=iso(d);
+const form=document.getElementById('bq');
+function sum(){const s=sizes[form.size.value],f=flowers[form.fl.value],ex=[...form.querySelectorAll('[name=ex]:checked')].map(x=>extras[x.value]);
+ const delivery=date.value===iso(new Date())?8:5;let t=s[2]+f[2]+ex.reduce((a,x)=>a+x[1],0)+delivery;
+ document.getElementById('tot').textContent='$'+t;
+ document.getElementById('lines').innerHTML=[`${s[0]} bouquet, ${s[1]}`,f[0],...ex.map(x=>x[0]),`Delivery ${delivery===8?'today':'on '+date.value} · $${delivery}`].map(x=>`<li>${x}</li>`).join('')}
+form.addEventListener('input',sum);sum();
+form.addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+const ready=[['Blush Morning','Peonies, roses and wax flower',64,['#f2a7b5','#e2556f','#fff']],['Meadow','Cosmos, daisies and grasses',48,['#fff','#e9b949','#9cc08a']],['Velvet','Deep red roses and ranunculus',72,['#a72d46','#c93d58','#e2556f']]];
+const art=c=>`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#f7e1e3"/><path d="M150 190 L120 110 M150 190 L150 100 M150 190 L180 110" stroke="#1f4d3a" stroke-width="4"/><circle cx="120" cy="100" r="30" fill="${c[0]}"/><circle cx="180" cy="100" r="28" fill="${c[1]}"/><circle cx="150" cy="78" r="26" fill="${c[2]}" stroke="#0001"/><path d="M110 140 L150 200 L190 140Z" fill="#efe3d3"/></svg>`;
+document.getElementById('cards').innerHTML=ready.map(([n,d,p,c])=>`<article class="card">${art(c)}<div><h3>${n}</h3><p style="color:var(--soft);margin-bottom:8px">${d}</p><b>$${p}</b></div></article>`).join('');
+const btn=document.getElementById('menuBtn'),list=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',list.classList.toggle('open'))});
+list.addEventListener('click',e=>{if(e.target.tagName==='A')list.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

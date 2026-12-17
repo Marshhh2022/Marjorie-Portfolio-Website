@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verde skincare shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f0e8;--ink:#2b3021;--soft:#6a7060;--olive:#3f4a2f;--sage:#dfe6d7;--clay:#c56a47;--line:#d9d6c8;--card:#fbfaf6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.02;margin:0 0 .4em}
+h1{font-size:clamp(52px,8vw,110px);letter-spacing:-.01em}h2{font-size:clamp(36px,5vw,60px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:60ch}a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:0;background:var(--olive);color:#f3f0e8;font-weight:700;text-decoration:none;border:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.btn.clay{background:var(--clay)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:16px;min-height:66px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font-family:Italiana,serif;font-size:30px;text-decoration:none;margin-right:auto;letter-spacing:.12em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#cartBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:inherit;font:700 14px Manrope,sans-serif;cursor:pointer}
+#cartBtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--clay);color:#fff;font-size:12px}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+.hero{background:var(--sage)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:var(--soft)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:inherit;font:500 15px Manrope,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:22px}
+.prod{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.prod .info{padding:16px 18px;display:grid;gap:4px;flex:1}
+.prod .tags{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.prod .row b{font-size:18px}
+.prod .add{min-height:40px;padding:0 14px;font-size:12px}
+.prod .add.done{background:var(--clay)}
+.ritual{background:var(--olive);color:#eef0e6}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px;margin-top:28px;counter-reset:s}
+.steps div{border-top:1px solid #ffffff40;padding-top:16px;counter-increment:s}
+.steps div::before{content:"0" counter(s);font-family:Italiana,serif;font-size:44px;color:#c9d3b8;display:block;line-height:1;margin-bottom:8px}
+.cart{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);z-index:20;transform:translateX(100%);transition:transform .35s;box-shadow:-20px 0 60px #0003;display:flex;flex-direction:column}
+.cart.open{transform:none}
+@media(prefers-reduced-motion:reduce){.cart{transition:none}}
+.cart header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:none}
+.cart .x{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:inherit}
+.cart ul{list-style:none;margin:0;padding:0 20px;flex:1;overflow:auto}
+.cart li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.cart .foot{padding:20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.cart .tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.ship{font-size:14px;color:var(--soft)}
+#sent{display:none;color:var(--olive);font-weight:700}
+.shade{position:fixed;inset:0;background:#0005;z-index:15;display:none}.shade.on{display:block}
+footer{padding:30px max(5vw,16px);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top">VERDE</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#shop">Shop</a></li><li><a href="#ritual">Ritual</a></li></ul>
+  <button id="cartBtn" aria-label="Open basket">Basket <b id="cnt">0</b></button>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Skin care, grown slowly</h1>
+   <p>Plant-based cleansers, serums and balms made in small batches with botanicals from our partner farms. Refillable glass, no plastic.</p>
+   <a class="btn" href="#shop">Shop the range</a>
+   <p class="note" style="margin-top:22px">Design sample for a fictional brand. No real products.</p>
+  </div>
+  <svg viewBox="0 0 520 460" role="img" aria-label="Three amber glass skincare bottles with leaves">
+   <rect x="40" y="40" width="440" height="380" fill="#c9d3b8"/>
+   <circle cx="380" cy="130" r="64" fill="#f3f0e8" opacity=".7"/>
+   <g fill="#5f6e45"><path d="M90 400C60 300 110 220 170 190c-10 70-30 140-80 210Z"/><path d="M430 400c20-90-10-170-70-200 0 70 20 140 70 200Z"/></g>
+   <rect x="40" y="380" width="440" height="40" fill="#a9b494"/>
+   <g><rect x="140" y="200" width="80" height="180" rx="10" fill="#b5652f"/><rect x="156" y="170" width="48" height="34" fill="#2b3021"/><rect x="150" y="260" width="60" height="70" fill="#f3f0e8"/><text x="180" y="300" text-anchor="middle" font-family="Italiana,serif" font-size="16" fill="#2b3021">VERDE</text></g>
+   <g><rect x="240" y="150" width="70" height="230" rx="8" fill="#c98a52"/><rect x="262" y="104" width="26" height="50" fill="#2b3021"/><rect x="258" y="96" width="34" height="12" rx="3" fill="#2b3021"/><rect x="248" y="230" width="54" height="80" fill="#f3f0e8"/><text x="275" y="274" text-anchor="middle" font-family="Italiana,serif" font-size="14" fill="#2b3021">SERUM</text></g>
+   <g><rect x="330" y="290" width="90" height="90" rx="12" fill="#e7dcc6"/><rect x="326" y="272" width="98" height="24" rx="6" fill="#2b3021"/><text x="375" y="342" text-anchor="middle" font-family="Italiana,serif" font-size="14" fill="#2b3021">BALM</text></g>
+  </svg>
+ </div>
+</section>
+<section class="band" id="shop">
+ <div class="wrap">
+  <h2>Shop by skin type</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+<section class="ritual band" id="ritual"><div class="wrap"><h2>A four-step ritual</h2><div class="steps"><div><h3>Cleanse</h3><p>Massage the oat cleanser onto damp skin, then rinse.</p></div><div><h3>Tone</h3><p>Press a few drops of rose toner into the skin.</p></div><div><h3>Treat</h3><p>Two drops of serum, morning and night.</p></div><div><h3>Seal</h3><p>Finish with balm on dry areas before bed.</p></div></div></div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Verde Botanics</span><span>Free shipping over $60</span><a href="#top">Back to top ↑</a></div></footer>
+<div class="shade" id="shade"></div>
+<aside class="cart" id="cart" aria-label="Basket" aria-hidden="true">
+ <header><h3 style="margin:0">Your basket</h3><button class="x" id="close" aria-label="Close basket">×</button></header>
+ <ul id="items"></ul>
+ <div class="foot"><div class="tot"><span>Total</span><span id="tot">$0</span></div><span class="ship" id="ship"></span><button class="btn" id="checkout">Checkout</button><span id="sent" role="status">This is a design sample, so there's no checkout.</span></div>
+</aside>
+<script>
+{
+const prods=[
+ ['Oat Cleanser','Cleanser',['dry','sensitive'],24,'#e7dcc6'],['Rose Toner','Toner',['dry','normal'],22,'#e9b7a6'],
+ ['Green Tea Serum','Serum',['oily','normal'],38,'#9fb07f'],['Clay Mask','Mask',['oily'],28,'#c56a47'],
+ ['Calendula Balm','Balm',['dry','sensitive'],32,'#e3b75a'],['Aloe Gel','Moisturizer',['oily','sensitive','normal'],26,'#b9d0a8'],
+ ['Sea Buckthorn Oil','Oil',['dry','normal'],42,'#e08a3c'],['Charcoal Wash','Cleanser',['oily'],24,'#4a4a42']];
+const types=['all','dry','oily','sensitive','normal'];let ft='all';const cart={};
+const art=(c,n)=>`<svg viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="#ebe7dc"/><rect x="118" y="70" width="64" height="150" rx="8" fill="${c}"/><rect x="132" y="44" width="36" height="30" fill="#2b3021"/><rect x="126" y="120" width="48" height="56" fill="#fbfaf6"/><text x="150" y="152" text-anchor="middle" font-family="Italiana,serif" font-size="11" fill="#2b3021">${n.split(' ')[0].toUpperCase()}</text></svg>`;
+const money=n=>'$'+n.toFixed(2).replace('.00','');
+function draw(){
+ document.getElementById('filters').innerHTML=types.map(t=>`<button aria-pressed="${t===ft}" data-t="${t}">${t==='all'?'All':t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+ document.getElementById('grid').innerHTML=prods.map((p,i)=>[p,i]).filter(([p])=>ft==='all'||p[2].includes(ft)).map(([[n,k,t,pr,c],i])=>`<article class="prod">${art(c,n)}<div class="info"><span class="tags">${k} · ${t.join(', ')}</span><h3>${n}</h3><div class="row"><b>${money(pr)}</b><button class="btn add${cart[i]?' done':''}" data-i="${i}">${cart[i]?'In basket ('+cart[i]+')':'Add'}</button></div></div></article>`).join('');
+}
+function drawCart(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);let t=0,c=0;
+ document.getElementById('items').innerHTML=ids.length?ids.map(i=>{const[n,,,pr]=prods[i];t+=pr*cart[i];c+=cart[i];return `<li><span>${n}</span><b>${money(pr*cart[i])}</b><span class="qty"><button data-q="${i}" data-s="-1" aria-label="One less ${n}">−</button>${cart[i]}<button data-q="${i}" data-s="1" aria-label="One more ${n}">+</button></span></li>`}).join(''):'<li style="display:block;color:var(--soft)">Your basket is empty.</li>';
+ document.getElementById('cnt').textContent=c;document.getElementById('tot').textContent=money(t);
+ document.getElementById('ship').textContent=t>=60||!t?'Free shipping':`Add ${money(60-t)} more for free shipping`;
+}
+const cartEl=document.getElementById('cart'),shade=document.getElementById('shade');
+const open=o=>{cartEl.classList.toggle('open',o);shade.classList.toggle('on',o);cartEl.setAttribute('aria-hidden',!o)};
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ft=b.dataset.t;draw()}});
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const i=b.dataset.i;cart[i]=(cart[i]||0)+1;draw();drawCart()});
+document.getElementById('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=b.dataset.q;cart[i]=Math.max(0,cart[i]+ +b.dataset.s);draw();drawCart()});
+document.getElementById('cartBtn').addEventListener('click',()=>open(true));
+document.getElementById('close').addEventListener('click',()=>open(false));shade.addEventListener('click',()=>open(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+document.getElementById('checkout').addEventListener('click',()=>{document.getElementById('sent').style.display='block'});
+cart[2]=1;draw();drawCart();
+const btn=document.getElementById('menuBtn'),nl=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',nl.classList.toggle('open'))});
+nl.addEventListener('click',e=>{if(e.target.tagName==='A')nl.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

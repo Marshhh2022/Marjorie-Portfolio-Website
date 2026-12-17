@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone real estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f2ea;--ink:#10233f;--soft:#5a6578;--navy:#10233f;--blue:#2f6df6;--sand:#e9e0cf;--line:#ddd3c1;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.02;margin:0 0 .4em;letter-spacing:-.02em}
+h1{font-size:clamp(44px,6.6vw,84px)}h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;letter-spacing:0}
+h1 em,h2 em{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-style:italic}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--blue);color:#fff;font-weight:500;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--navy)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+nav{display:flex;align-items:center;gap:16px;min-height:66px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;text-decoration:none;margin-right:auto;letter-spacing:.02em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;opacity:.85}
+#menuBtn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){#menuBtn{display:block}nav ul{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--navy);padding:8px 16px 16px}nav ul.open{display:flex}nav .btn{display:none}}
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p{font-size:19px;color:#c9d3e4}
+.hero .txt{padding-bottom:clamp(40px,6vw,80px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+.search{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;background:#fff;color:var(--ink);padding:16px;border-radius:12px;margin-top:26px}
+.search label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--soft)}
+select,input{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+@media(max-width:620px){.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search .btn{grid-column:1/-1}}
+.count{color:var(--soft);margin-bottom:20px}
+.homes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
+.home{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.home .info{padding:18px 20px;display:grid;gap:6px}
+.home .price{font-size:26px;font-weight:700}
+.home .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:15px}
+.pill{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--sand)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--soft)}
+.calc{background:var(--sand)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:820px){.calc .wrap{grid-template-columns:minmax(0,1fr)}}
+.calc form{display:grid;gap:18px}
+.calc label{display:grid;gap:6px;font-weight:500}
+.calc output{font-weight:700}
+input[type=range]{min-height:auto;padding:0;accent-color:var(--blue)}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:30px}
+.res .big{font-size:clamp(46px,6vw,70px);font-weight:700;line-height:1;margin:6px 0 10px}
+.res small{color:#c9d3e4}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;margin-top:28px}
+.agents svg{width:100%;aspect-ratio:1;border-radius:14px;margin-bottom:12px}
+footer{background:var(--navy);color:#c9d3e4;padding:30px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Main">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 12 13 3l10 9v11H3Z" fill="#2f6df6"/><rect x="10" y="15" width="6" height="8" fill="#10233f"/></svg>KEYSTONE</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" style="margin:auto"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <ul id="navList"><li><a href="#homes">Homes</a></li><li><a href="#calc">Mortgage</a></li><li><a href="#agents">Agents</a></li></ul>
+  <a class="btn" href="#agents">Book a viewing</a>
+ </nav>
+</header>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div class="txt">
+   <h1>Find a home that <em>fits</em> your life</h1>
+   <p>Houses, apartments and townhomes across the city, with local agents who answer the phone.</p>
+   <form class="search" id="search">
+    <label>Type<select id="type"><option value="">Any</option><option>House</option><option>Apartment</option><option>Townhome</option></select></label>
+    <label>Bedrooms<select id="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+    <label>Max price<select id="max"><option value="99999999">Any</option><option value="400000">$400k</option><option value="600000">$600k</option><option value="900000">$900k</option></select></label>
+    <button class="btn" type="submit">Search</button>
+   </form>
+   <p class="note" style="margin-top:18px">Design sample for a fictional agency. Listings are made up.</p>
+  </div>
+  <svg viewBox="0 0 560 420" role="img" aria-label="A modern two-storey house with large windows at dusk">
+   <rect width="560" height="420" fill="#1b3358"/>
+   <circle cx="460" cy="90" r="40" fill="#f6d9a8"/>
+   <rect x="0" y="360" width="560" height="60" fill="#0b1a30"/>
+   <path d="M90 360 V190 L250 110 L410 190 V360Z" fill="#e9e0cf"/>
+   <path d="M70 196 L250 100 L430 196 L414 206 L250 120 L86 206Z" fill="#0b1a30"/>
+   <rect x="300" y="230" width="200" height="130" fill="#d7ccb7"/><rect x="290" y="220" width="220" height="14" fill="#0b1a30"/>
+   <g fill="#ffd38a"><rect x="130" y="210" width="80" height="60"/><rect x="290" y="210" width="0" height="0"/><rect x="320" y="256" width="160" height="70"/><rect x="130" y="290" width="50" height="70"/></g>
+   <g stroke="#0b1a30" stroke-width="5"><path d="M170 210 V270 M130 240 H210 M400 256 V326"/></g>
+   <rect x="200" y="300" width="40" height="60" fill="#2f6df6"/>
+   <g fill="#2c4a37"><circle cx="40" cy="330" r="34"/><circle cx="530" cy="335" r="30"/></g>
+  </svg>
+ </div>
+</section>
+<section class="band" id="homes"><div class="wrap"><h2>Homes for sale</h2><p class="count" id="count" role="status"></p><div class="homes" id="list"></div></div></section>
+<section class="calc band" id="calc">
+ <div class="wrap">
+  <form id="mort">
+   <h2>What would it <em>cost</em> each month?</h2>
+   <label>Home price <output id="o-price"></output><input type="range" id="price" min="200000" max="1500000" step="10000" value="585000"></label>
+   <label>Deposit <output id="o-dep"></output><input type="range" id="dep" min="5" max="40" step="1" value="20"></label>
+   <label>Interest rate <output id="o-rate"></output><input type="range" id="rate" min="2" max="9" step="0.1" value="6.2"></label>
+   <label>Term<select id="term"><option value="15">15 years</option><option value="25">25 years</option><option value="30" selected>30 years</option></select></label>
+  </form>
+  <div class="res" aria-live="polite"><small>Estimated monthly payment</small><div class="big" id="pay"></div><small id="loan"></small><p class="note" style="margin-top:16px;color:#c9d3e4">An estimate for illustration only, not financial advice.</p></div>
+ </div>
+</section>
+<section class="band" id="agents"><div class="wrap"><h2>Talk to a local agent</h2><p>Call (555) 012-7730 or visit us at 300 Harbor Street, Midtown.</p><div class="agents" id="agentList"></div></div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Keystone Realty</span><a href="#top" style="color:inherit">Back to top ↑</a></div></footer>
+<script>
+{
+const homes=[
+ ['House','14 Birch Lane, Westfield',685000,4,3,2210,'#e9e0cf','#2f6df6'],['Apartment','Unit 8, The Foundry',395000,2,2,980,'#d7ccb7','#10233f'],
+ ['Townhome','7 Mill Court, Riverside',520000,3,2,1540,'#f0e6d5','#c4572e'],['House','88 Orchard Road, Hillcrest',915000,5,4,3120,'#e2d6c1','#2c4a37'],
+ ['Apartment','Unit 21, Canal View',310000,1,1,640,'#e9e0cf','#7a5cff'],['Townhome','3 Quarry Row, Old Town',575000,3,3,1720,'#d9cdb6','#2f6df6']];
+const art=(w,a)=>`<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#c9d6ea"/><rect y="180" width="400" height="40" fill="#8aa37a"/><path d="M90 180V100l110-50 110 50v80Z" fill="${w}"/><path d="M76 106 200 46l124 60-10 8L200 62 86 114Z" fill="#10233f"/><rect x="120" y="116" width="50" height="36" fill="#ffd38a"/><rect x="230" y="116" width="50" height="36" fill="#ffd38a"/><rect x="185" y="140" width="30" height="40" fill="${a}"/></svg>`;
+const list=document.getElementById('list'),count=document.getElementById('count'),f=document.getElementById('search');
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function draw(){const t=f.type.value,b=+f.beds.value,m=+f.max.value;
+ const r=homes.filter(h=>(!t||h[0]===t)&&h[3]>=b&&h[2]<=m);
+ count.textContent=`${r.length} of ${homes.length} homes match`;
+ list.innerHTML=r.length?r.map(([ty,ad,p,bd,ba,sq,w,a])=>`<article class="home">${art(w,a)}<div class="info"><span class="pill">${ty}</span><span class="price">${money(p)}</span><span>${ad}</span><span class="meta"><span>${bd} bed</span><span>${ba} bath</span><span>${sq.toLocaleString()} sq ft</span></span></div></article>`).join(''):'<p class="empty">No homes match. Try a higher price or fewer bedrooms.</p>'}
+f.addEventListener('change',draw);f.addEventListener('submit',e=>{e.preventDefault();draw();document.getElementById('homes').scrollIntoView()});draw();
+const m=document.getElementById('mort');
+function pay(){const P=+m.price.value,d=+m.dep.value,r=+m.rate.value,n=+m.term.value*12,L=P*(1-d/100),i=r/1200;
+ const mo=i?L*i/(1-Math.pow(1+i,-n)):L/n;
+ document.getElementById('o-price').textContent=money(P);document.getElementById('o-dep').textContent=d+'% · '+money(P*d/100);document.getElementById('o-rate').textContent=r.toFixed(1)+'%';
+ document.getElementById('pay').textContent=money(mo);document.getElementById('loan').textContent=`on a ${money(L)} loan over ${m.term.value} years`}
+m.addEventListener('input',pay);pay();
+const agents=[['Ana Reyes','Westfield & Hillcrest','#2f6df6'],['Tom Okafor','Riverside','#c4572e'],['Mei Lin','Old Town & Midtown','#2c4a37'],['Sam Duarte','Apartments','#7a5cff']];
+document.getElementById('agentList').innerHTML=agents.map(([n,a,c])=>`<div><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${c}"/><circle cx="100" cy="84" r="36" fill="#f1d3bf"/><path d="M64 78a36 36 0 0 1 72 0c-14-10-58-10-72 0Z" fill="#2a2a2a"/><path d="M34 200c8-58 38-72 66-72s58 14 66 72Z" fill="#f6f2ea"/></svg><h3>${n}</h3><span style="color:var(--soft)">${a}</span></div>`).join('');
+const btn=document.getElementById('menuBtn'),nl=document.getElementById('navList');
+btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',nl.classList.toggle('open'))});
+nl.addEventListener('click',e=>{if(e.target.tagName==='A')nl.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
