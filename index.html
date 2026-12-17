@@ -593,6 +593,7 @@ h1, h2, h3, .title, .about-word, .contact h2, .hero-cap h1 { font-weight: 300 !i
 .cursor.on { opacity: 1; }
 .cursor.big { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
 .cursor.big span { opacity: 1; }
+.cursor.link { opacity: .55; }
 .cursor.text { width: 3px; height: 22px; margin: -11px 0 0 -1.5px; border-radius: 2px; }
 @media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor * { cursor: none !important; } }
 /* ---------- hello loader ---------- */
@@ -1313,8 +1314,7 @@ document.querySelectorAll('canvas.liquid-bg').forEach((c) => liquid(c, false));
     const field = e.target.closest('input, textarea, select');
     const hit = !field && e.target.closest('a, button, [data-cursor]');
     c.classList.toggle('text', !!field);
-    c.classList.toggle('big', !!hit);
-    if (hit) label.textContent = big(hit);
+    c.classList.toggle('link', !!hit);
   });
   const loop = () => { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
   loop();
